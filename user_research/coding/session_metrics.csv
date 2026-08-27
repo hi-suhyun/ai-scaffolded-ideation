@@ -1,0 +1,13 @@
+﻿participant,condition,source_format,duration_sec,sec_per_turn,n_total,n_user,n_ai,user_len_mean,user_len_med,ai_len_mean,ai_q_share,final_mode,n_mode_switches,n_nodes,n_edges,node_idea,node_question,node_assumption,node_constraint,node_cluster,cand_accept,cand_dismiss,cand_accept_rate,auto_total,auto_scamper,auto_blind_spot,auto_challenger,auto_clustering
+김기환,스캐폴딩,json,1246,37.8,33,15,18,24.6,19,312.4,1.0,diverge,0,11,14,0,4,7,0,0,11,8,0.58,3,1,1,1,0
+김기환,일반,json,1219,38.1,32,16,16,29.3,30,348.8,0.88,diverge,0,8,7,8,0,0,0,0,0,0,,0,0,0,0,0
+박재성,스캐폴딩,json,924,40.2,23,10,13,67.8,87,382.1,1.0,converge,1,10,6,1,5,3,1,0,9,0,1.0,3,1,1,1,0
+박재성,일반,json,616,38.5,16,8,8,41.9,42,301.6,0.75,diverge,0,6,5,6,0,0,0,0,0,0,,0,0,0,0,0
+소미건,스캐폴딩,json,873,54.6,16,7,9,26.6,26,316.7,1.0,diverge,0,13,12,9,3,1,0,0,4,3,0.57,2,1,0,1,0
+소미건,일반,txt,NA,NA,22,11,11,43.4,36,1057.1,1.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+이윤주,스캐폴딩,json,1353,84.6,16,8,8,198.6,197,652,1.0,converge,1,2,0,0,1,1,0,0,3,0,1.0,0,0,0,0,0
+이윤주,일반,json,1213,67.4,18,9,9,129.9,130,426.2,0.89,diverge,0,0,0,0,0,0,0,0,0,0,,0,0,0,0,0
+한예진,스캐폴딩,json,987,54.8,18,8,10,77.8,62,515.6,1.0,converge,1,9,7,4,2,2,1,0,5,2,0.71,2,1,0,0,1
+한예진,일반,json,684,68.4,10,5,5,40.6,43,361.6,0.0,diverge,0,9,7,9,0,0,0,0,0,0,,0,0,0,0,0
+황지웅,스캐폴딩,json,713,79.2,9,4,5,76,59,501.2,1.0,diverge,0,8,7,4,3,0,0,1,5,1,0.83,1,1,0,0,0
+황지웅,일반,txt,NA,NA,6,3,3,372,409,1274,0.33,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA

@@ -1,0 +1,782 @@
+{
+  "schema_version": "1.0",
+  "session_id": "ac847e3e-ff64-454d-a901-d26abe957f86",
+  "participant_id": null,
+  "condition": "baseline",
+  "language": "ko",
+  "started_at": "2026-06-04T01:54:03.849Z",
+  "finished_at": "2026-06-04T02:04:20.255Z",
+  "duration_seconds": 616,
+  "final_mode": "diverge",
+  "summary": {
+    "title": "취침 전 스마트폰 노출 줄이는 환경·규칙·대안 설계",
+    "flow": [
+      "처음에는 대학생의 취침 전 스마트폰 사용이 수면의 질(특히 깊은 수면)에 미치는 영향을 원인-결과 관점에서 정리했어요.",
+      "이후 ‘스마트폰 노출(빛/콘텐츠/알림) → 각성 증가 → 깊은 수면 질 하락’이라는 흐름과 함께 역방향 가능성도 언급되며 인과가 논의됐어요.",
+      "다음으로 ‘좋은 걸 알아도 줄이지 못하는 이유(즉각 보상, 습관화, 알고리즘/무한스크롤)’가 핵심 장애요인으로 떠올랐어요.",
+      "해결 방향은 의지보다 ‘환경+규칙+대안’으로 수렴하며 마찰 만들기/빛 줄이기/대안 루틴/점진 감량/유혹 차단 같은 개입 묶음이 확장됐어요.",
+      "마지막에는 스마트폰 사용을 유지한 채 기구(안대/귀마개 등)로 질을 올릴 수 있는지 탐색했지만, 기구만으로는 한계가 있고 ‘각성도를 낮추는 사용 규칙’이 필요하다는 결론 쪽으로 마무리됐어요."
+    ],
+    "key_nodes": [
+      "node_1780538254833_nam",
+      "node_1780538213430_zoy",
+      "node_1780538287980_qkl",
+      "node_1780538433209_z7o",
+      "node_1780538397247_gco"
+    ],
+    "open_questions": [
+      "취침 전 스마트폰 사용이 수면의 질을 떨어뜨리는 핵심 기전은 빛 노출인지, 콘텐츠로 인한 각성인지, 혹은 시간 지연인지 무엇이 더 큰가?",
+      "‘좋은 걸 알아도 못 줄이는’ 즉각 보상/습관/무한스크롤 문제를 실제로 끊어낼 만큼 강한 개입은 무엇인가?",
+      "스마트폰 사용을 그대로 두었을 때(사용량 유지) 안대·블루라이트 안경·화이트노이즈 같은 기구가 수면의 ‘질’ 개선에 어느 정도까지 기여할 수 있는가?",
+      "사용자가 말하는 ‘오래 사용’의 기준(취침 전 몇 분/몇 시간)과 문제로 인식하는 수면의 질 지표는 무엇인가?"
+    ],
+    "next_steps": [
+      "스마트폰 노출을 ‘빛/콘텐츠/알림’으로 나누고, 각 경로에 대응하는 개입(빛 줄이기, 방해금지, 자극 앱 차단 등)을 node_1780538287980_qkl의 항목별로 매칭해 정리하세요.",
+      "node_1780538397247_gco(방해 금지 모드)를 최소 개입(MVP)으로 두고, ‘중간 각성/알림 기대감’ 변화에 초점을 둔 사용 규칙 시나리오를 구체화하세요.",
+      "node_1780538335458_4s7의 기구 목록을 ‘스마트폰 사용 유지’ 조건에서의 목표(빛 완화 vs 각성 완화)로 재분류해, 효과가 기대되는 범위를 명시하세요.",
+      "node_1780538433209_z7o에 해당하는 장애요인(즉각 보상/습관/무한스크롤)을 전제로 ‘마찰 만들기’와 ‘대안 루틴’을 어떤 순서로 적용할지(점진 감량 포함) 실행 플로우를 작성하세요."
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node_1780538213430_zoy",
+        "type": "idea",
+        "content": "환경+규칙+대안",
+        "displayNumber": 1,
+        "position": {
+          "x": 230,
+          "y": 182
+        }
+      },
+      {
+        "id": "node_1780538254833_nam",
+        "type": "idea",
+        "content": "스마트폰 노출(빛 노출)\n깊은 수면의 질 하락",
+        "displayNumber": 2,
+        "position": {
+          "x": -22,
+          "y": 210.5
+        }
+      },
+      {
+        "id": "node_1780538287980_qkl",
+        "type": "idea",
+        "content": "마찰 만들기, 빛 줄이기, 대안 루틴, 점진 감량, 유혹 차단 등",
+        "displayNumber": 3,
+        "position": {
+          "x": 526.9057707306571,
+          "y": 251.92334391639173
+        }
+      },
+      {
+        "id": "node_1780538335458_4s7",
+        "type": "idea",
+        "content": "수면 안대, 귀마개, 화이트노이즈 기기, 블루라이트 차단 안경, 따뜻한 조명, 가중담요, 침실 온도, 베개 등",
+        "displayNumber": 4,
+        "position": {
+          "x": 546.9057707306571,
+          "y": 457.42334391639173
+        }
+      },
+      {
+        "id": "node_1780538397247_gco",
+        "type": "idea",
+        "content": "방해 금지 모드",
+        "displayNumber": 5,
+        "position": {
+          "x": 875.9057707306571,
+          "y": 399.9233439163918
+        }
+      },
+      {
+        "id": "node_1780538433209_z7o",
+        "type": "idea",
+        "content": "그런데 왜?\n즉각 보상, 습관화, 알고리즘+무한스크롤",
+        "displayNumber": 6,
+        "position": {
+          "x": 81.821084938057,
+          "y": 452.86369789236807
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_node_1780538213430_zoy_node_1780538287980_qkl_1780538589627",
+        "source": "node_1780538213430_zoy",
+        "target": "node_1780538287980_qkl",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780538213430_zoy_node_1780538335458_4s7_1780538594877",
+        "source": "node_1780538213430_zoy",
+        "target": "node_1780538335458_4s7",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780538213430_zoy_node_1780538397247_gco_1780538600903",
+        "source": "node_1780538213430_zoy",
+        "target": "node_1780538397247_gco",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780538254833_nam_node_1780538213430_zoy_1780538610794",
+        "source": "node_1780538254833_nam",
+        "target": "node_1780538213430_zoy",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780538254833_nam_node_1780538433209_z7o_1780538633668",
+        "source": "node_1780538254833_nam",
+        "target": "node_1780538433209_z7o",
+        "relation": "expands"
+      }
+    ]
+  },
+  "chat_history": [
+    {
+      "role": "user",
+      "text": "대학생들이 자기 전 스마트폰을 오래 사용하면 수면의 질이 낮아져?"
+    },
+    {
+      "role": "assistant",
+      "text": "대체로 **그럴 가능성이 높아요.**  \n- 블루라이트가 멜라토닌 분비를 늦춰 잠드는 시간이 밀릴 수 있어요  \n- 영상/게임/SNS가 각성을 높여 쉽게 잠들기 어렵고 중간 각성이 늘 수 있어요  \n- 사용 시간이 길수록 수면 시간이 줄고, 깊은 수면 비율이 떨어질 수 있어요  \n\n다만 개인차(카페인, 스트레스, 원래 수면습관)도 커요. 과제로 연구하려면 “취침 1시간 전 사용시간”과 “PSQI 같은 수면지표”로 측정해보면 좋아요."
+    },
+    {
+      "role": "user",
+      "text": "스마트폰을 오래 사용해서 스마트폰에 노출되는 이유가 큰거야 아니면 깊은 수면 비율이 줄어들어서 그런거야"
+    },
+    {
+      "role": "assistant",
+      "text": "둘 중 하나만의 문제가 아니라 **스마트폰 노출(원인) → 깊은 수면 감소(결과)** 흐름이 더 자연스러워요.  \n- **노출(빛/콘텐츠/알림)**가 각성과 멜라토닌 지연을 만들어 잠들기 늦어짐  \n- 잠드는 시간이 밀리거나 중간에 깨면 **깊은 수면 비율**이 줄기 쉬움  \n- 반대로 **원래 깊은 수면이 적은 사람**이 피곤해서 침대에서 폰을 더 보는 “역방향”도 가능해요  \n\n원인 구분하려면: 블루라이트 차단/알림 끄기 실험, 또는 사용시간→수면지표를 시간차로 추적(종단)하면 좋아요."
+    },
+    {
+      "role": "user",
+      "text": "사람들이 스마트폰 사용을 자기 전에 줄여야 좋은 걸 알면서도 그렇게 안하는 이유는 뭘까"
+    },
+    {
+      "role": "assistant",
+      "text": "- **즉각 보상**(재미/새 소식)이 수면의 장기이득보다 더 강하게 느껴짐  \n- **습관화·자동행동**: 침대=폰 보는 루틴이 굳어짐  \n- **알고리즘/무한스크롤**로 “조금만 더”가 계속 이어짐  \n- **FOMO**(놓칠까 불안), 메시지 답장 압박  \n- 스트레스 해소용 **회피/진정 전략**이라 끊기 어려움  \n- “내일 피곤해도 버틸 수 있어” 같은 **낙관 편향**  \n- 대안 부재: 잠들기 전 할 **다른 루틴**이 없음  \n\n원하면, 대학생 대상 설문 문항으로 바꿔줄까?"
+    },
+    {
+      "role": "user",
+      "text": "아니. 그러면 결국 이 문제는 해결이 불가능한가?"
+    },
+    {
+      "role": "assistant",
+      "text": "불가능하진 않아. 다만 “의지로 끊기”보다 **환경+규칙+대안**을 같이 깔아야 성공률이 올라가.\n\n- **마찰 만들기**: 침대 밖 충전, 알림/배지 끄기, 앱 타이머\n- **빛 줄이기**: 야간모드+밝기 최소, 가능하면 30–60분 전부터 화면 종료\n- **대안 루틴**: 샤워, 스트레칭, 종이책 5–10쪽, 내일 할 일 3개 적기\n- **점진 감량**: 0분 목표보다 “취침 15분 전부터”→“30분 전”처럼\n- **유혹 차단**: 침실에 시계 두고 폰은 밖에(알람 대체)\n\n너는 “알림/소셜/영상” 중 뭐가 제일 끊기 어렵니?"
+    },
+    {
+      "role": "user",
+      "text": "스마트폰 사용은 그대로 둔 채로 다른 기구, 예컨대 눈 안대 등을 사용해 수면의 질을 전보다 높일 수 있는 방법에는 어떤 것들이 있지?"
+    },
+    {
+      "role": "assistant",
+      "text": "가능은 해. 다만 폰 사용의 **각성(콘텐츠)**은 남아서 효과가 제한될 수 있어.\n\n- **수면 안대**: 빛 차단(특히 아침빛/가로등)  \n- **귀마개**: 소음·룸메 소리 줄이기  \n- **화이트노이즈 기기/앱**: 일정한 소리로 깨는 횟수 감소  \n- **블루라이트 차단 안경**: 취침 전 화면빛 영향 완화  \n- **따뜻한 조명(전구/스탠드)**: 방 전체 광자극 낮추기  \n- **가중담요(무게담요)**: 불안/뒤척임 줄이는 사람도 있음  \n- **침실 온도/습도계+가습기/선풍기**: 18–20도 근처, 과열 방지  \n- **베개/매트리스 토퍼**: 목·허리 불편으로 깨는 것 감소  \n\n원하는 건 “잠드는 속도” 개선이야, 아니면 “중간에 덜 깨기/깊은 수면” 쪽이야?"
+    },
+    {
+      "role": "user",
+      "text": "수면의 질에 조금 더 초점을 맞췄어"
+    },
+    {
+      "role": "assistant",
+      "text": "수면의 질(중간 각성↓, 깊은 수면 유지↑)을 노리면 “깨는 요인”을 줄이는 쪽이 좋아.\n\n- **귀마개/화이트노이즈**: 소음으로 깨는 횟수 감소  \n- **안대+암막커튼**: 새벽빛 차단(깊은 수면 끊김 완화)  \n- **온도 조절(선풍기/쿨매트)**: 과열이 각성 유발 → 시원하게 유지  \n- **베개/토퍼**: 통증·불편으로 깨는 것 줄이기  \n- **가중담요**: 긴장/불안으로 자주 깨는 사람에게 도움 가능  \n- **물/화장실 변수 관리**: 자기 전 과음료 피하고, 필요하면 미리 화장실  \n\n폰을 그대로 써도, 최소한 **알림 완전 차단(방해금지/비행기모드)**만 하면 “깨는 횟수”는 꽤 줄어. 너는 주로 “소음/빛/더움/불안/통증” 중 뭐 때문에 자주 깨는 편이야?"
+    },
+    {
+      "role": "user",
+      "text": "그러면 이 모든 게 해결책이겠네"
+    },
+    {
+      "role": "assistant",
+      "text": "해결책 “후보”들은 맞지만, **전부가 정답**은 아니야. 사람마다 깨는 원인이 달라서 1–2개만 맞춰도 큰 효과가 나고, 엉뚱한 걸 사면 효과가 거의 없을 수 있어.\n\n- 자주 깨는 원인 1순위가 **소음**이면: 귀마개/화이트노이즈가 핵심  \n- **빛**이면: 안대/암막  \n- **더움**이면: 온도·침구 조절  \n- **알림**이면: 방해금지가 최우선\n\n최근 1주일 기준으로 “왜 깼는지” 가장 흔한 이유가 뭐야?"
+    },
+    {
+      "role": "user",
+      "text": "자주 깨는 것이 문제라기 보다는, 스마트폰을 오래 사용해 수면의 질이 낮아지는 것이 문제로 인식해야해"
+    },
+    {
+      "role": "assistant",
+      "text": "맞아. “수면의 질 저하”를 **중간각성**이 아니라, 폰 사용이 만드는 **각성 상태 유지**로 잡는 게 핵심이야. 즉 기구로 빛/소음만 막아선 한계가 있어.\n\n- 폰이 질을 낮추는 경로: **흥분/스트레스(콘텐츠)**, **시간 지연**, **강한 빛**, **알림 기대감**\n- 그래서 기구로 가능한 건 주로 **빛 완화**(블루라이트 안경/야간조명) 정도\n- 질을 올리려면 “사용은 하되” **각성도를 낮추는 사용 규칙**이 필요: 밝기 최소, 자극적 앱 금지, 자동재생/쇼츠 차단, 방해금지\n\n너가 말하는 “오래”는 보통 취침 전 몇 분/몇 시간 정도야?"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_mpyudnvk_1",
+      "event_type": "session_started",
+      "timestamp": "2026-06-04T01:54:04.448Z",
+      "elapsed_seconds": 0,
+      "mode": "diverge",
+      "payload": {
+        "session_id": "ac847e3e-ff64-454d-a901-d26abe957f86",
+        "condition": "baseline",
+        "language": "ko"
+      }
+    },
+    {
+      "event_id": "evt_mpyue4oh_2",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:54:26.225Z",
+      "elapsed_seconds": 22,
+      "mode": "diverge",
+      "payload": {
+        "message": "대학생들이 자기 전 스마트폰을 오래 사용하면 수면의 질이 낮아져?",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyue7jz_3",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:54:29.951Z",
+      "elapsed_seconds": 26,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_9ee2a04990a9",
+        "text": "대체로 **그럴 가능성이 높아요.**  \n- 블루라이트가 멜라토닌 분비를 늦춰 잠드는 시간이 밀릴 수 있어요  \n- 영상/게임/SNS가 각성을 높여 쉽게 잠들기 어렵고 중간 각성이 늘 수 있어요  \n- 사용 시간이 길수록 수면 시간이 줄고, 깊은 수면 비율이 떨어질 수 있어요  \n\n다만 개인차(카페인, 스트레스, 원래 수면습관)도 커요. 과제로 연구하려면 “취침 1시간 전 사용시간”과 “PSQI 같은 수면지표”로 측정해보면 좋아요.",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyuezyo_4",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:55:06.768Z",
+      "elapsed_seconds": 62,
+      "mode": "diverge",
+      "payload": {
+        "message": "스마트폰을 오래 사용해서 스마트폰에 노출되는 이유가 큰거야 아니면 깊은 수면 비율이 줄어들어서 그런거야",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyuf3ir_5",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:55:11.379Z",
+      "elapsed_seconds": 67,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_a28f208878dc",
+        "text": "둘 중 하나만의 문제가 아니라 **스마트폰 노출(원인) → 깊은 수면 감소(결과)** 흐름이 더 자연스러워요.  \n- **노출(빛/콘텐츠/알림)**가 각성과 멜라토닌 지연을 만들어 잠들기 늦어짐  \n- 잠드는 시간이 밀리거나 중간에 깨면 **깊은 수면 비율**이 줄기 쉬움  \n- 반대로 **원래 깊은 수면이 적은 사람**이 피곤해서 침대에서 폰을 더 보는 “역방향”도 가능해요  \n\n원인 구분하려면: 블루라이트 차단/알림 끄기 실험, 또는 사용시간→수면지표를 시간차로 추적(종단)하면 좋아요.",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyuftbm_6",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:55:44.818Z",
+      "elapsed_seconds": 100,
+      "mode": "diverge",
+      "payload": {
+        "message": "사람들이 스마트폰 사용을 자기 전에 줄여야 좋은 걸 알면서도 그렇게 안하는 이유는 뭘까",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyufwla_7",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:55:49.054Z",
+      "elapsed_seconds": 105,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_1c0b393f4f72",
+        "text": "- **즉각 보상**(재미/새 소식)이 수면의 장기이득보다 더 강하게 느껴짐  \n- **습관화·자동행동**: 침대=폰 보는 루틴이 굳어짐  \n- **알고리즘/무한스크롤**로 “조금만 더”가 계속 이어짐  \n- **FOMO**(놓칠까 불안), 메시지 답장 압박  \n- 스트레스 해소용 **회피/진정 전략**이라 끊기 어려움  \n- “내일 피곤해도 버틸 수 있어” 같은 **낙관 편향**  \n- 대안 부재: 잠들기 전 할 **다른 루틴**이 없음  \n\n원하면, 대학생 대상 설문 문항으로 바꿔줄까?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyugicv_8",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:56:17.263Z",
+      "elapsed_seconds": 133,
+      "mode": "diverge",
+      "payload": {
+        "message": "아니. 그러면 결국 이 문제는 해결이 불가능한가?",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyugmxd_9",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:56:23.185Z",
+      "elapsed_seconds": 139,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_91e57ce03856",
+        "text": "불가능하진 않아. 다만 “의지로 끊기”보다 **환경+규칙+대안**을 같이 깔아야 성공률이 올라가.\n\n- **마찰 만들기**: 침대 밖 충전, 알림/배지 끄기, 앱 타이머\n- **빛 줄이기**: 야간모드+밝기 최소, 가능하면 30–60분 전부터 화면 종료\n- **대안 루틴**: 샤워, 스트레칭, 종이책 5–10쪽, 내일 할 일 3개 적기\n- **점진 감량**: 0분 목표보다 “취침 15분 전부터”→“30분 전”처럼\n- **유혹 차단**: 침실에 시계 두고 폰은 밖에(알람 대체)\n\n너는 “알림/소셜/영상” 중 뭐가 제일 끊기 어렵니?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyuha9i_10",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T01:56:53.430Z",
+      "elapsed_seconds": 169,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538213430_zoy",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuhby7_11",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:56:55.615Z",
+      "elapsed_seconds": 171,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538213430_zoy",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyui5ee_12",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:57:33.782Z",
+      "elapsed_seconds": 209,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538213430_zoy",
+          "content": "환경+규칙+대안",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyui67l_13",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T01:57:34.833Z",
+      "elapsed_seconds": 210,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538254833_nam",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuihgz_14",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:57:49.427Z",
+      "elapsed_seconds": 225,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538254833_nam",
+          "content": "스마트폰 노출(빛 노출)\n깊은 수면의 질 하락",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuirip_15",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:58:02.449Z",
+      "elapsed_seconds": 238,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538213430_zoy",
+          "content": "환경+규칙+대안",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuivsc_16",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T01:58:07.980Z",
+      "elapsed_seconds": 244,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538287980_qkl",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuj6nu_17",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:58:22.074Z",
+      "elapsed_seconds": 258,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538287980_qkl",
+          "content": "마찰 만들기, 빛 줄이기, 대안 루틴, 점진 감량, 유혹 차단 등",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyujq0x_18",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:58:47.169Z",
+      "elapsed_seconds": 283,
+      "mode": "diverge",
+      "payload": {
+        "message": "스마트폰 사용은 그대로 둔 채로 다른 기구, 예컨대 눈 안대 등을 사용해 수면의 질을 전보다 높일 수 있는 방법에는 어떤 것들이 있지?",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyujty3_19",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:58:52.251Z",
+      "elapsed_seconds": 288,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_9b308d4b9ff1",
+        "text": "가능은 해. 다만 폰 사용의 **각성(콘텐츠)**은 남아서 효과가 제한될 수 있어.\n\n- **수면 안대**: 빛 차단(특히 아침빛/가로등)  \n- **귀마개**: 소음·룸메 소리 줄이기  \n- **화이트노이즈 기기/앱**: 일정한 소리로 깨는 횟수 감소  \n- **블루라이트 차단 안경**: 취침 전 화면빛 영향 완화  \n- **따뜻한 조명(전구/스탠드)**: 방 전체 광자극 낮추기  \n- **가중담요(무게담요)**: 불안/뒤척임 줄이는 사람도 있음  \n- **침실 온도/습도계+가습기/선풍기**: 18–20도 근처, 과열 방지  \n- **베개/매트리스 토퍼**: 목·허리 불편으로 깨는 것 감소  \n\n원하는 건 “잠드는 속도” 개선이야, 아니면 “중간에 덜 깨기/깊은 수면” 쪽이야?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyujwf6_20",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T01:58:55.458Z",
+      "elapsed_seconds": 291,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538335458_4s7",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyukdj5_21",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T01:59:17.633Z",
+      "elapsed_seconds": 313,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538335458_4s7",
+          "content": "수면 안대, 귀마개, 화이트노이즈 기기, 블루라이트 차단 안경, 따뜻한 조명, 가중담요, 침실 온도, 베개 등",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyukm5h_22",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T01:59:28.805Z",
+      "elapsed_seconds": 324,
+      "mode": "diverge",
+      "payload": {
+        "message": "수면의 질에 조금 더 초점을 맞췄어",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyukrcq_23",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T01:59:35.546Z",
+      "elapsed_seconds": 331,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_d69ce62ca65c",
+        "text": "수면의 질(중간 각성↓, 깊은 수면 유지↑)을 노리면 “깨는 요인”을 줄이는 쪽이 좋아.\n\n- **귀마개/화이트노이즈**: 소음으로 깨는 횟수 감소  \n- **안대+암막커튼**: 새벽빛 차단(깊은 수면 끊김 완화)  \n- **온도 조절(선풍기/쿨매트)**: 과열이 각성 유발 → 시원하게 유지  \n- **베개/토퍼**: 통증·불편으로 깨는 것 줄이기  \n- **가중담요**: 긴장/불안으로 자주 깨는 사람에게 도움 가능  \n- **물/화장실 변수 관리**: 자기 전 과음료 피하고, 필요하면 미리 화장실  \n\n폰을 그대로 써도, 최소한 **알림 완전 차단(방해금지/비행기모드)**만 하면 “깨는 횟수”는 꽤 줄어. 너는 주로 “소음/빛/더움/불안/통증” 중 뭐 때문에 자주 깨는 편이야?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyul83k_24",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T01:59:57.248Z",
+      "elapsed_seconds": 353,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538397247_gco",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyulf76_25",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T02:00:06.450Z",
+      "elapsed_seconds": 362,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538397247_gco",
+          "content": "방해 금지 모드",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyulzuh_26",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T02:00:33.209Z",
+      "elapsed_seconds": 389,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538433209_z7o",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyumbe0_27",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T02:00:48.168Z",
+      "elapsed_seconds": 404,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538433209_z7o",
+          "content": "그런데 왜?\n즉각 보상, 습관화, 알고리즘+무한스크롤",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyunic4_28",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T02:01:43.828Z",
+      "elapsed_seconds": 459,
+      "mode": "diverge",
+      "payload": {
+        "message": "그러면 이 모든 게 해결책이겠네",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyunknw_29",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T02:01:46.844Z",
+      "elapsed_seconds": 462,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_bceb147ee1c9",
+        "text": "해결책 “후보”들은 맞지만, **전부가 정답**은 아니야. 사람마다 깨는 원인이 달라서 1–2개만 맞춰도 큰 효과가 나고, 엉뚱한 걸 사면 효과가 거의 없을 수 있어.\n\n- 자주 깨는 원인 1순위가 **소음**이면: 귀마개/화이트노이즈가 핵심  \n- **빛**이면: 안대/암막  \n- **더움**이면: 온도·침구 조절  \n- **알림**이면: 방해금지가 최우선\n\n최근 1주일 기준으로 “왜 깼는지” 가장 흔한 이유가 뭐야?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyunqyf_30",
+      "event_type": "node_created",
+      "timestamp": "2026-06-04T02:01:54.999Z",
+      "elapsed_seconds": 471,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538514999_76i",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyunxq8_31",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-04T02:02:03.776Z",
+      "elapsed_seconds": 479,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538514999_76i",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyunyew_32",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-04T02:02:04.664Z",
+      "elapsed_seconds": 480,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780538514999_76i",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuogn5_33",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-04T02:02:28.289Z",
+      "elapsed_seconds": 504,
+      "mode": "diverge",
+      "payload": {
+        "message": "자주 깨는 것이 문제라기 보다는, 스마트폰을 오래 사용해 수면의 질이 낮아지는 것이 문제로 인식해야해",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpyuokaq_34",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-04T02:02:33.026Z",
+      "elapsed_seconds": 509,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_d2b2db9d0c99",
+        "text": "맞아. “수면의 질 저하”를 **중간각성**이 아니라, 폰 사용이 만드는 **각성 상태 유지**로 잡는 게 핵심이야. 즉 기구로 빛/소음만 막아선 한계가 있어.\n\n- 폰이 질을 낮추는 경로: **흥분/스트레스(콘텐츠)**, **시간 지연**, **강한 빛**, **알림 기대감**\n- 그래서 기구로 가능한 건 주로 **빛 완화**(블루라이트 안경/야간조명) 정도\n- 질을 올리려면 “사용은 하되” **각성도를 낮추는 사용 규칙**이 필요: 밝기 최소, 자극적 앱 금지, 자동재생/쇼츠 차단, 방해금지\n\n너가 말하는 “오래”는 보통 취침 전 몇 분/몇 시간 정도야?",
+        "node_candidates": [],
+        "auto_action_suggestion": null
+      }
+    },
+    {
+      "event_id": "evt_mpyupcjf_35",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-04T02:03:09.627Z",
+      "elapsed_seconds": 545,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780538213430_zoy_node_1780538287980_qkl_1780538589627",
+          "source": "node_1780538213430_zoy",
+          "target": "node_1780538287980_qkl",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyupgl9_36",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-04T02:03:14.877Z",
+      "elapsed_seconds": 551,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780538213430_zoy_node_1780538335458_4s7_1780538594877",
+          "source": "node_1780538213430_zoy",
+          "target": "node_1780538335458_4s7",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyupl8n_37",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-04T02:03:20.903Z",
+      "elapsed_seconds": 557,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780538213430_zoy_node_1780538397247_gco_1780538600903",
+          "source": "node_1780538213430_zoy",
+          "target": "node_1780538397247_gco",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyupsve_38",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-04T02:03:30.795Z",
+      "elapsed_seconds": 566,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780538254833_nam_node_1780538213430_zoy_1780538610794",
+          "source": "node_1780538254833_nam",
+          "target": "node_1780538213430_zoy",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuqais_39",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-04T02:03:53.668Z",
+      "elapsed_seconds": 589,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780538254833_nam_node_1780538433209_z7o_1780538633668",
+          "source": "node_1780538254833_nam",
+          "target": "node_1780538433209_z7o",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpyuqv1a_40",
+      "event_type": "session_finished",
+      "timestamp": "2026-06-04T02:04:20.254Z",
+      "elapsed_seconds": 616,
+      "mode": "diverge",
+      "payload": {
+        "duration_seconds": 604,
+        "summary": {
+          "title": "취침 전 스마트폰 노출 줄이는 환경·규칙·대안 설계",
+          "flow": [
+            "처음에는 대학생의 취침 전 스마트폰 사용이 수면의 질(특히 깊은 수면)에 미치는 영향을 원인-결과 관점에서 정리했어요.",
+            "이후 ‘스마트폰 노출(빛/콘텐츠/알림) → 각성 증가 → 깊은 수면 질 하락’이라는 흐름과 함께 역방향 가능성도 언급되며 인과가 논의됐어요.",
+            "다음으로 ‘좋은 걸 알아도 줄이지 못하는 이유(즉각 보상, 습관화, 알고리즘/무한스크롤)’가 핵심 장애요인으로 떠올랐어요.",
+            "해결 방향은 의지보다 ‘환경+규칙+대안’으로 수렴하며 마찰 만들기/빛 줄이기/대안 루틴/점진 감량/유혹 차단 같은 개입 묶음이 확장됐어요.",
+            "마지막에는 스마트폰 사용을 유지한 채 기구(안대/귀마개 등)로 질을 올릴 수 있는지 탐색했지만, 기구만으로는 한계가 있고 ‘각성도를 낮추는 사용 규칙’이 필요하다는 결론 쪽으로 마무리됐어요."
+          ],
+          "key_nodes": [
+            "node_1780538254833_nam",
+            "node_1780538213430_zoy",
+            "node_1780538287980_qkl",
+            "node_1780538433209_z7o",
+            "node_1780538397247_gco"
+          ],
+          "open_questions": [
+            "취침 전 스마트폰 사용이 수면의 질을 떨어뜨리는 핵심 기전은 빛 노출인지, 콘텐츠로 인한 각성인지, 혹은 시간 지연인지 무엇이 더 큰가?",
+            "‘좋은 걸 알아도 못 줄이는’ 즉각 보상/습관/무한스크롤 문제를 실제로 끊어낼 만큼 강한 개입은 무엇인가?",
+            "스마트폰 사용을 그대로 두었을 때(사용량 유지) 안대·블루라이트 안경·화이트노이즈 같은 기구가 수면의 ‘질’ 개선에 어느 정도까지 기여할 수 있는가?",
+            "사용자가 말하는 ‘오래 사용’의 기준(취침 전 몇 분/몇 시간)과 문제로 인식하는 수면의 질 지표는 무엇인가?"
+          ],
+          "next_steps": [
+            "스마트폰 노출을 ‘빛/콘텐츠/알림’으로 나누고, 각 경로에 대응하는 개입(빛 줄이기, 방해금지, 자극 앱 차단 등)을 node_1780538287980_qkl의 항목별로 매칭해 정리하세요.",
+            "node_1780538397247_gco(방해 금지 모드)를 최소 개입(MVP)으로 두고, ‘중간 각성/알림 기대감’ 변화에 초점을 둔 사용 규칙 시나리오를 구체화하세요.",
+            "node_1780538335458_4s7의 기구 목록을 ‘스마트폰 사용 유지’ 조건에서의 목표(빛 완화 vs 각성 완화)로 재분류해, 효과가 기대되는 범위를 명시하세요.",
+            "node_1780538433209_z7o에 해당하는 장애요인(즉각 보상/습관/무한스크롤)을 전제로 ‘마찰 만들기’와 ‘대안 루틴’을 어떤 순서로 적용할지(점진 감량 포함) 실행 플로우를 작성하세요."
+          ]
+        }
+      }
+    }
+  ]
+}

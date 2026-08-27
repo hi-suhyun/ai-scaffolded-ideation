@@ -1,0 +1,13 @@
+﻿participant,condition,source_format,condition_raw,n_user,n_assistant,n_total,duration_sec,final_mode
+김기환,스캐폴딩,json,experimental,15,18,33,1246,diverge
+김기환,일반,json,baseline,16,16,32,1219,diverge
+박재성,스캐폴딩,json,experimental,10,13,23,924,converge
+박재성,일반,json,baseline,8,8,16,616,diverge
+소미건,스캐폴딩,json,experimental,7,9,16,873,diverge
+이윤주,스캐폴딩,json,experimental,8,8,16,1353,converge
+이윤주,일반,json,baseline,9,9,18,1213,diverge
+한예진,스캐폴딩,json,experimental,8,10,18,987,converge
+한예진,일반,json,baseline,5,5,10,684,diverge
+황지웅,스캐폴딩,json,experimental,4,5,9,713,diverge
+소미건,일반,txt,baseline(external?),11,11,22,,
+황지웅,일반,txt,baseline(external?),3,3,6,,

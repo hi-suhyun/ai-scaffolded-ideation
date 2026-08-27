@@ -1,0 +1,1184 @@
+{
+  "schema_version": "1.0",
+  "session_id": "96642c50-60fb-4cfc-af23-e76771622997",
+  "participant_id": null,
+  "condition": "experimental",
+  "language": "ko",
+  "started_at": "2026-06-02T11:49:07.231Z",
+  "finished_at": "2026-06-02T12:03:41.002Z",
+  "duration_seconds": 873,
+  "final_mode": "diverge",
+  "summary": {
+    "title": "눕기 직후 침투 지점 차단 루틴 설계",
+    "flow": [
+      "처음에는 ‘수면 전 핸드폰 사용 시간 줄이기 서비스’라는 큰 주제를 세우고, 기존 기능/서비스(스크린타임·방해금지·차단앱)를 빠르게 스캔했어요.",
+      "기존 서비스와 다른 필요성을 찾기 위해 강제 차단·습관형·인센티브(게임화)·환경 변경·수면 데이터 연동 등 새 개입 방향을 확장했어요.",
+      "핵심 가설로 ‘사용자는 줄이고 싶지만 그 순간 대체 행동/환경이 없어 폰으로 돌아간다’를 놓고, 폰이 끼어드는 ‘침투 지점’을 특정해야 한다는 흐름으로 전환했어요.",
+      "‘눕기 직후 심심함’이라는 대표 침투 지점을 잡고, 그 심심함을 결핍(자극부족/정서/기다림/습관 트리거)으로 분해했어요.",
+      "수렴 단계에서 대체 수단으로 ‘오디오(명상 등)’가 떠올랐고, 오디오가 대체 자극인지 진정 목적인지 우선순위를 정해야 한다는 질문과 함께 세션이 마무리됐어요."
+    ],
+    "key_nodes": [
+      "node_1780400955063_ebn",
+      "node_1780401303394_zb1",
+      "node_1780401487007_7uu",
+      "node_1780401603325_j4j",
+      "node_1780401731523_koq"
+    ],
+    "open_questions": [
+      "폰이 ‘끼어드는’ 정확한 침투 지점은 언제인가(눕기 직후/불안·심심함/알림 확인/자동재생·무한스크롤 등)?",
+      "‘눕기 직후 심심함’은 어떤 결핍인가(자극부족/정서(외로움·불안)/기다림(연락·업무)/습관 트리거)?",
+      "오디오는 ‘대체 자극’인가 ‘진정(불안/생각 차단)’인가, 무엇을 우선 해결하려는가?"
+    ],
+    "next_steps": [
+      "타깃 침투 지점을 1개로 확정하기 위해 ‘눕기 직후/알림 확인/자동재생·무한스크롤/불안’ 중 대표 시나리오를 선택하고 그 순간의 행동 흐름을 짧게 서술해요.",
+      "Assumption(의지는 있으나 대체 행동/환경이 없어 돌아간다)을 검증하기 위해, 사용자가 폰을 집는 이유가 ‘의지 부족’이 아니라 ‘불안/회피/습관’일 가능성을 포함해 반례 질문을 정리해요.",
+      "‘심심함’ 분해 결과(자극부족/정서/기다림/습관) 중 1개를 선택해, 그 결핍을 메우는 대체 개입 후보(오디오 포함)를 2~3개로 구체화해요.",
+      "오디오 아이디어(node_1780401731523_koq)에 대해 ‘대체 자극’ vs ‘진정’ 중 우선 목표를 정하고, 목표에 맞는 콘텐츠/재생 타이밍을 루틴 내에 어디에 둘지(침투 지점 앞) 배치안을 만들어봐요."
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node_1780400955063_ebn",
+        "type": "idea",
+        "content": "수면 전 핸드폰 사용 시간 줄이기 서비스",
+        "displayNumber": 1,
+        "position": {
+          "x": 323,
+          "y": 356
+        }
+      },
+      {
+        "id": "node_1780400979515_z4o",
+        "type": "idea",
+        "content": "이미 있는 서비스\n스크린타임, 방해금지모드, \n차단앱,",
+        "displayNumber": 2,
+        "position": {
+          "x": 830,
+          "y": 264.5
+        }
+      },
+      {
+        "id": "node_1780401109128_d2o",
+        "type": "idea",
+        "content": "새 아이디어\n강제 차단, 습관형, 인센티브(게임화), 환경 변경, 수면 데이터 연동",
+        "displayNumber": 3,
+        "position": {
+          "x": 758.4983204195388,
+          "y": 533.012558688668
+        }
+      },
+      {
+        "id": "node_1780401223100_bv9",
+        "type": "idea",
+        "content": "새 아이디어",
+        "displayNumber": 4,
+        "position": {
+          "x": 1158.4983204195387,
+          "y": 533.012558688668
+        }
+      },
+      {
+        "id": "node_1780401303394_zb1",
+        "type": "assumption",
+        "content": "사용자는 ‘줄이고 싶다’는 의지가 있지만, 그 순간에 대체 행동/환경이 없어 폰으로 돌아간다.",
+        "displayNumber": 5,
+        "position": {
+          "x": 603.4123005589626,
+          "y": 851.6485940631554
+        }
+      },
+      {
+        "id": "node_1780401326895_f8v",
+        "type": "idea",
+        "content": "누운 직후 심심함, 핸드폰 잠깐만 해볼까\"? 머 이런거",
+        "displayNumber": 6,
+        "position": {
+          "x": 1408.316333131867,
+          "y": 878.5912549465054
+        }
+      },
+      {
+        "id": "node_1780401487007_7uu",
+        "type": "question",
+        "content": "폰이 ‘끼어드는’ 정확한 침투 지점은 언제인가? (눕기 직후/불안·심심함/알림 확인/자동재생·무한스크롤 등)",
+        "displayNumber": 7,
+        "position": {
+          "x": 1017.4123005589626,
+          "y": 852.6485940631555
+        }
+      },
+      {
+        "id": "node_1780401603325_j4j",
+        "type": "question",
+        "content": "‘눕기 직후 심심함’은 어떤 결핍인가? (자극부족/정서(외로움·불안)/기다림(연락·업무)/습관 트리거)",
+        "displayNumber": 8,
+        "position": {
+          "x": 1808.316333131867,
+          "y": 878.5912549465054
+        }
+      },
+      {
+        "id": "node_1780401606007_ny1",
+        "type": "idea",
+        "content": "자극 부족~",
+        "displayNumber": 9,
+        "position": {
+          "x": 2205.316333131867,
+          "y": 930.0912549465054
+        }
+      },
+      {
+        "id": "node_1780401621442_3gn",
+        "type": "idea",
+        "content": "새 아이디어",
+        "displayNumber": 10,
+        "position": {
+          "x": 2195.316333131867,
+          "y": 1327.5912549465054
+        }
+      },
+      {
+        "id": "node_1780401673090_2lt",
+        "type": "question",
+        "content": "오디오는 ‘대체 자극’인가, ‘진정(불안/생각 차단)’인가? 둘 중 무엇을 우선 해결하려는가?",
+        "displayNumber": 11,
+        "position": {
+          "x": 2605.316333131867,
+          "y": 930.0912549465054
+        }
+      },
+      {
+        "id": "node_1780401680590_old",
+        "type": "idea",
+        "content": "대체 자극",
+        "displayNumber": 12,
+        "position": {
+          "x": 3005.316333131867,
+          "y": 930.0912549465054
+        }
+      },
+      {
+        "id": "node_1780401731523_koq",
+        "type": "idea",
+        "content": "오디오로 도파민을 채울 수 있다! 명상 오디오~",
+        "displayNumber": 13,
+        "position": {
+          "x": 2605.316333131867,
+          "y": 1170.0912549465054
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "xy-edge__node_1780400955063_ebn-node_1780400979515_z4o",
+        "source": "node_1780400955063_ebn",
+        "target": "node_1780400979515_z4o",
+        "relation": "expands"
+      },
+      {
+        "id": "xy-edge__node_1780400955063_ebn-node_1780401109128_d2o",
+        "source": "node_1780400955063_ebn",
+        "target": "node_1780401109128_d2o",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401109128_d2o_node_1780401223100_bv9",
+        "source": "node_1780401109128_d2o",
+        "target": "node_1780401223100_bv9",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401109128_d2o_node_1780401303394_zb1",
+        "source": "node_1780401109128_d2o",
+        "target": "node_1780401303394_zb1",
+        "relation": "supports",
+        "label": "대안/환경 개입 필요"
+      },
+      {
+        "id": "xy-edge__node_1780400955063_ebn-node_1780401303394_zb1",
+        "source": "node_1780400955063_ebn",
+        "target": "node_1780401303394_zb1",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401303394_zb1_node_1780401487007_7uu",
+        "source": "node_1780401303394_zb1",
+        "target": "node_1780401487007_7uu",
+        "relation": "expands",
+        "label": "대체 행동/환경을 트리거별로 분기"
+      },
+      {
+        "id": "xy-edge__node_1780401487007_7uu-node_1780401326895_f8v",
+        "source": "node_1780401487007_7uu",
+        "target": "node_1780401326895_f8v",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401326895_f8v_node_1780401603325_j4j",
+        "source": "node_1780401326895_f8v",
+        "target": "node_1780401603325_j4j",
+        "relation": "expands",
+        "label": "심심함 분해"
+      },
+      {
+        "id": "xy-edge__node_1780401603325_j4j-node_1780401606007_ny1",
+        "source": "node_1780401603325_j4j",
+        "target": "node_1780401606007_ny1",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401606007_ny1_node_1780401673090_2lt",
+        "source": "node_1780401606007_ny1",
+        "target": "node_1780401673090_2lt",
+        "relation": "expands",
+        "label": "자극 vs 진정"
+      },
+      {
+        "id": "edge_node_1780401673090_2lt_node_1780401680590_old",
+        "source": "node_1780401673090_2lt",
+        "target": "node_1780401680590_old",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780401606007_ny1_node_1780401731523_koq",
+        "source": "node_1780401606007_ny1",
+        "target": "node_1780401731523_koq",
+        "relation": "expands"
+      }
+    ]
+  },
+  "chat_history": [
+    {
+      "role": "user",
+      "text": "이미 있는 수면 전 핸드폰 사용 시간 줄이기 서비스 가 뭐가 있을가"
+    },
+    {
+      "role": "assistant",
+      "text": "이미 있는 서비스/기능은 꽤 많아요. 예: iOS ‘스크린 타임’(다운타임/앱 제한), Android ‘디지털 웰빙/취침 모드’, 집중/방해금지, 취침 알림·수면 목표(수면 앱), 앱 차단/포커스 앱들(Forest, Freedom, Opal, StayFree 등), 블루라이트 필터·흑백 모드 같은 ‘유혹 낮추기’ 기능.\n\n다만 “수면 전 사용 줄이기”도 접근이 달라서, 먼저 어떤 타입을 벤치마크하려는지 정하면 더 빨리 좁혀져요: (1) 강제 차단/제한 (2) 습관형(리마인더·루틴) (3) 인센티브/게임화 (4) 환경변경(화면 흑백·알림 최소화) (5) 수면 데이터 연동.\n\n지금은 어떤 사용자/상황을 상정하고 있어요? 예: 누워서 SNS 무한스크롤, 침대에서 업무 메시지, 잠들기 전 영상 시청 등."
+    },
+    {
+      "role": "user",
+      "text": "이미 있는 서비스 말고 다른 서비스가 필요한 이유가 뭐가 있을 까"
+    },
+    {
+      "role": "assistant",
+      "text": "“이미 있는 서비스 말고 왜 다른 서비스가 필요하냐”는 보통 ‘기능 부족’보다 **상황/사용자/동기/실행장벽**이 다르기 때문이에요. 예를 들어 스크린타임·차단앱은 (1) 사용자가 우회하거나 (2) 침대에서의 특정 트리거(불안, 외로움, 업무대기)를 못 건드리거나 (3) “줄이고 싶다”는 의지는 있어도 ‘바로 그 순간’의 대안 행동을 제공 못 하는 경우가 많죠.\n\n지금 Idea 1(수면 전 사용 줄이기)에서, 기존 서비스가 실패하는 **가장 결정적 순간**이 언제라고 보세요?\n- 잠들기 직전 ‘무의식 스크롤’?\n- 불안해서 폰을 놓기 어려움?\n- 업무/가족 연락 대기?\n- 영상 보다가 자동재생?\n\n그 “실패 순간” 하나만 고르면, 새로운 서비스가 필요한 이유가 더 선명해질 거예요. 어떤 상황이 제일 크나요?"
+    },
+    {
+      "role": "user",
+      "text": "대체 행동 환경으로 적절한 것이 무엇이 있을까?"
+    },
+    {
+      "role": "assistant",
+      "text": "“대체 행동/환경”은 크게 3축으로 벌려보면 좋아요: (1) 손을 바쁘게(촉각/행동 대체) (2) 머리를 진정시키게(정서/불안 대체) (3) 접근을 불편하게(물리/디지털 환경 대체). \n\n먼저 확인하고 싶은 건: 사용자가 폰을 잡는 ‘마지막 트리거’가 뭐예요? 예) 심심함/외로움, 불안(내일 걱정), 업무 대기, 자동재생 습관. 트리거마다 적절한 대체가 완전히 달라져서요.\n\n그리고 “대체”가 꼭 ‘행동’일 필요는 없고, 침대/조명/소리/폰의 위치 같은 ‘환경’도 대체가 될 수 있어요. 사용자가 침대에 누운 상태에서 가능한 대체여야 하나요, 아니면 침대에 가기 전에 루틴으로 빼도 되나요?"
+    },
+    {
+      "role": "assistant",
+      "text": "Assumption 5에서 ‘대체 행동/환경이 없다’가 전제인데, 순서를 뒤집어보면 어떨까요: 사용자가 폰을 잡기 전에 이미 ‘대체 행동’이 시작된 상태라면 폰 사용은 어떤 역할로 밀려나야 하나요? 즉, ‘폰을 줄이는 것’이 목표가 아니라 ‘잠들기 직전의 루틴을 폰이 끼어들기 어렵게 설계’가 목표라면, 폰은 언제/어떻게 자연스럽게 늦게 등장하도록 재배치될 수 있나요? 그리고 그 재배치를 가능하게 하는 주체가 사용자 본인이 아니라 타인(가족/룸메이트)이나 사물(조명/침구/문/충전기)이라면 어떤 변화가 생기나요?"
+    },
+    {
+      "role": "user",
+      "text": "잠들기 직전의 루틴을 폰이 끼어들기 어렵게 설계가 목표"
+    },
+    {
+      "role": "assistant",
+      "text": "목표가 ‘폰 사용을 줄이기’가 아니라 ‘루틴에 폰이 끼어들 틈을 구조적으로 없애기’라면, 먼저 루틴을 **침투 지점** 기준으로 쪼개보는 게 좋아요. 보통 폰이 끼어드는 순간은 (1) 침대에 눕고 손이 비는 순간 (2) 불안/심심함이 올라오는 순간 (3) “알림 확인만” 하려는 순간 (4) 자동재생/무한스크롤이 시작되는 순간 중 하나예요.\n\n이 중에서 당신이 막고 싶은 ‘대표 침투 지점’ 하나만 고르면, 대체 행동/환경을 훨씬 다양하게 벌릴 수 있어요. 지금은 어느 순간이 제일 크나요? (눕기 직후 / 잠들기 전 불안 / 알림 확인 / 영상·SNS 흐름)"
+    },
+    {
+      "role": "user",
+      "text": "이걸 어케 해결하는게 좋을까"
+    },
+    {
+      "role": "assistant",
+      "text": "지금 적어주신 “눕자마자 심심해서 폰을 집는 순간”을 해결하려면, 바로 ‘해결책’을 고르기 전에 **그 순간을 더 쪼개서** 폰이 끼어드는 ‘틈’의 종류를 몇 가지로 벌려보는 게 좋아요(그래야 여러 방향으로 설계가 열려요).\n\n눕기 직후 심심함이란 게 실제로는 보통 3~4가지로 갈라져요:\n- **자극 부족**(손/눈이 비어서)\n- **정서**(외로움·불안·생각 과다)\n- **기다림**(연락/업무/내일 일정 걱정)\n- **습관 트리거**(침대=폰이라는 자동 연결)\n\n여기서 하나만 고르면, ‘폰이 끼어들기 어렵게’ 만드는 환경/루틴 개입이 완전히 달라져요.\n\n지금 당신이 말한 “심심함”은 위 4개 중에 어디에 가장 가까워요? 하나만 골라줄래요?"
+    },
+    {
+      "role": "user",
+      "text": "이걸 해결하기 위한 방법\n1. 오디오\n2.?"
+    },
+    {
+      "role": "assistant",
+      "text": "오디오를 1번으로 둔 건 좋아요(‘자극 부족’을 소리로 메우는 방향). 2번을 벌릴 때는 ‘자극의 채널’을 바꿔보면 빨리 확장돼요: 시각(빛/화면), 촉각(손), 공간(폰 거리), 사회(타인), 시간(루틴). \n\n오디오가 ‘대체 자극’이라면, 2번은 ‘폰을 집기 어렵게 만드는 마찰’일지, ‘손을 바쁘게 하는 촉각 대체’일지, ‘빛/환경으로 졸림을 유도’일지 중 어떤 축이 더 끌리나요? 하나만 고르면 다음 아이디어가 연쇄로 붙어요."
+    },
+    {
+      "role": "user",
+      "text": "그래서 대체자극 뭐 어쩌라고..?"
+    },
+    {
+      "role": "assistant",
+      "text": "지금 “대체자극”이 답답한 이유는, 그게 ‘뭘로 대체하라’가 아니라 **어떤 결핍을 메우는지**가 안 정해져서예요. 대체자극은 그냥 카테고리(라벨)고, 다음 행동은 “폰이 해주던 역할”을 하나 골라서 그 역할만 다른 방식으로 채우는 거예요.\n\n딱 1개만 골라볼래요? 눕기 직후 폰이 해주던 역할이 뭐였나요:\nA) 심심함/자극(손·눈이 비어서)  B) 불안/생각 차단(진정)  C) 기다림(연락·업무 확인)  D) 습관(그냥 자동)\n\nA/B/C/D 중 하나만 주면, 오디오(1) 말고도 ‘2번 축’이 자연스럽게 열려요."
+    },
+    {
+      "role": "assistant",
+      "text": "지금 캔버스는 Assumption 5(의지는 있으나 대체 행동/환경이 없어 폰으로 돌아간다)를 거의 사실처럼 전제하고, 그래서 ‘대체자극=오디오’로 급히 수렴하고 있어요. 그런데 ‘의지’가 실제로 있는지, 혹은 사용이 불안·회피·습관 같은 다른 동력인지 반박이 없고, 그 순간 사용자가 원하는 게 자극인지 진정인지도 아직 확정되지 않았습니다. 이 문제를 계속 ‘대체행동/자극 부족’으로만 설명해야 하는 근거가 뭐죠?"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_mpwkr8l2_1",
+      "event_type": "session_started",
+      "timestamp": "2026-06-02T11:49:09.302Z",
+      "elapsed_seconds": 2,
+      "mode": "diverge",
+      "payload": {
+        "session_id": "96642c50-60fb-4cfc-af23-e76771622997",
+        "condition": "experimental",
+        "language": "ko"
+      }
+    },
+    {
+      "event_id": "evt_mpwkrd13_2",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T11:49:15.063Z",
+      "elapsed_seconds": 7,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780400955063_ebn",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwkrtp9_3",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T11:49:36.669Z",
+      "elapsed_seconds": 29,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780400955063_ebn",
+          "content": "수면 전 핸드폰 사용 시간 줄이기 서비스",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwkrvwb_4",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T11:49:39.515Z",
+      "elapsed_seconds": 32,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780400979515_z4o",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwks1ma_5",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T11:49:46.930Z",
+      "elapsed_seconds": 39,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780400979515_z4o",
+          "content": "이미 있는 서비스",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwksmdn_6",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T11:50:13.835Z",
+      "elapsed_seconds": 66,
+      "mode": "diverge",
+      "payload": {
+        "message": "이미 있는 수면 전 핸드폰 사용 시간 줄이기 서비스 가 뭐가 있을가",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpwksycr_7",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T11:50:29.355Z",
+      "elapsed_seconds": 82,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_75b13ad05dee",
+        "text": "이미 있는 서비스/기능은 꽤 많아요. 예: iOS ‘스크린 타임’(다운타임/앱 제한), Android ‘디지털 웰빙/취침 모드’, 집중/방해금지, 취침 알림·수면 목표(수면 앱), 앱 차단/포커스 앱들(Forest, Freedom, Opal, StayFree 등), 블루라이트 필터·흑백 모드 같은 ‘유혹 낮추기’ 기능.\n\n다만 “수면 전 사용 줄이기”도 접근이 달라서, 먼저 어떤 타입을 벤치마크하려는지 정하면 더 빨리 좁혀져요: (1) 강제 차단/제한 (2) 습관형(리마인더·루틴) (3) 인센티브/게임화 (4) 환경변경(화면 흑백·알림 최소화) (5) 수면 데이터 연동.\n\n지금은 어떤 사용자/상황을 상정하고 있어요? 예: 누워서 SNS 무한스크롤, 침대에서 업무 메시지, 잠들기 전 영상 시청 등.",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_cfb4541d5e7c",
+            "type": "question",
+            "content": "벤치마크하려는 ‘기존 서비스’ 범위는 OS 기본 기능(iOS/Android)까지 포함인가, 아니면 서드파티 앱만 포함인가?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780400979515_z4o",
+                "relation": "expands",
+                "label": "범위 정의"
+              }
+            ],
+            "rationale": "비교 대상의 범위를 먼저 정하면 조사/분석이 빨라지고, 차별화 포인트도 더 명확해져요."
+          },
+          {
+            "clientTempId": "cand_9844eed0e355",
+            "type": "assumption",
+            "content": "‘사용 시간 줄이기’의 핵심 문제는 의지 부족이 아니라, 취침 직전 트리거(알림·습관·불안·심심함)가 반복된다는 가정이 깔려 있다.",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780400955063_ebn",
+                "relation": "supports",
+                "label": "문제 원인 가정"
+              }
+            ],
+            "rationale": "기존 서비스들이 주로 ‘시간 제한’에 치우쳐 있는지, ‘트리거/상황’까지 다루는지 비교 관점을 만들어줘요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "judge skipped: fewer than 3 nodes"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwkunwo_8",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T11:51:49.128Z",
+      "elapsed_seconds": 161,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401109128_d2o",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwkvj9e_9",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T11:52:29.762Z",
+      "elapsed_seconds": 202,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780400979515_z4o",
+          "content": "이미 있는 서비스\n스크린타임, 방해금지모드, \n차단앱,",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwkw1tl_10",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T11:52:53.817Z",
+      "elapsed_seconds": 226,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401109128_d2o",
+          "content": "새 아이디어\n강제 차단, 습관형, 인센티브(게임화), 환경 변경, 수면 데이터 연동",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwkw8ly_11",
+      "event_type": "node_candidate_dismissed",
+      "timestamp": "2026-06-02T11:53:02.614Z",
+      "elapsed_seconds": 235,
+      "mode": "diverge",
+      "payload": {
+        "clientTempId": "cand_cfb4541d5e7c",
+        "content": "벤치마크하려는 ‘기존 서비스’ 범위는 OS 기본 기능(iOS/Android)까지 포함인가, 아니면 서드파티 앱만 포함인가?"
+      }
+    },
+    {
+      "event_id": "evt_mpwkw9gf_12",
+      "event_type": "node_candidate_dismissed",
+      "timestamp": "2026-06-02T11:53:03.711Z",
+      "elapsed_seconds": 236,
+      "mode": "diverge",
+      "payload": {
+        "clientTempId": "cand_9844eed0e355",
+        "content": "‘사용 시간 줄이기’의 핵심 문제는 의지 부족이 아니라, 취침 직전 트리거(알림·습관·불안·심심함)가 반복된다는 가정이 깔려 있다."
+      }
+    },
+    {
+      "event_id": "evt_mpwkx3uk_13",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T11:53:43.100Z",
+      "elapsed_seconds": 275,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401223100_bv9",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas_child",
+        "parent_id": "node_1780401109128_d2o"
+      }
+    },
+    {
+      "event_id": "evt_mpwkxwgc_14",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T11:54:20.172Z",
+      "elapsed_seconds": 312,
+      "mode": "diverge",
+      "payload": {
+        "message": "이미 있는 서비스 말고 다른 서비스가 필요한 이유가 뭐가 있을 까",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpwky6kn_15",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T11:54:33.287Z",
+      "elapsed_seconds": 326,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_28467130904c",
+        "text": "“이미 있는 서비스 말고 왜 다른 서비스가 필요하냐”는 보통 ‘기능 부족’보다 **상황/사용자/동기/실행장벽**이 다르기 때문이에요. 예를 들어 스크린타임·차단앱은 (1) 사용자가 우회하거나 (2) 침대에서의 특정 트리거(불안, 외로움, 업무대기)를 못 건드리거나 (3) “줄이고 싶다”는 의지는 있어도 ‘바로 그 순간’의 대안 행동을 제공 못 하는 경우가 많죠.\n\n지금 Idea 1(수면 전 사용 줄이기)에서, 기존 서비스가 실패하는 **가장 결정적 순간**이 언제라고 보세요?\n- 잠들기 직전 ‘무의식 스크롤’?\n- 불안해서 폰을 놓기 어려움?\n- 업무/가족 연락 대기?\n- 영상 보다가 자동재생?\n\n그 “실패 순간” 하나만 고르면, 새로운 서비스가 필요한 이유가 더 선명해질 거예요. 어떤 상황이 제일 크나요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_162ca4ae5440",
+            "type": "question",
+            "content": "기존 기능(스크린타임/방해금지/차단앱)이 실패하는 ‘결정적 순간’은 언제이며, 왜 우회/무시되나?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780400955063_ebn",
+                "relation": "expands",
+                "label": "필요성 근거 찾기"
+              },
+              {
+                "targetNodeId": "node_1780400979515_z4o",
+                "relation": "reframes",
+                "label": "기능 비교→실패 순간"
+              }
+            ],
+            "rationale": "‘새 서비스 필요성’을 기능 차이보다 사용 맥락/실패 지점으로 재정의하면, Idea 3의 방향(강제/습관/인센티브/환경/데이터 연동)을 더 다양한 방식으로 확장할 수 있어요."
+          },
+          {
+            "clientTempId": "cand_26acb2027381",
+            "type": "assumption",
+            "content": "사용자는 ‘줄이고 싶다’는 의지가 있지만, 그 순간에 대체 행동/환경이 없어 폰으로 돌아간다.",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401109128_d2o",
+                "relation": "supports",
+                "label": "대안/환경 개입 필요"
+              }
+            ],
+            "rationale": "현재 아이디어들이 ‘제한/차단’ 쪽으로 쏠릴 위험이 있어요. ‘대체 행동/환경 부재’ 가정을 올려두면 다른 개입(루틴, 오프라인 전환, 불안 완화 등)도 자연스럽게 탐색됩니다."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "아직 캔버스가 4개 아이디어로 얕고(가정/제약·사용자·상황·실패 케이스 노드 없음), 사용자는 ‘왜 다른 서비스가 필요한가’라는 문제정의 단계에 있어요. 지금은 특정 방향에 대한 고착을 깨거나 구조화하기엔 근거가 부족해 자동 개입보다 추가 아이디어/맥락을 더 모으는 게 우선입니다."
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwkytsy_16",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-02T11:55:03.394Z",
+      "elapsed_seconds": 356,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401303394_zb1",
+          "type": "assumption",
+          "content": "사용자는 ‘줄이고 싶다’는 의지가 있지만, 그 순간에 대체 행동/환경이 없어 폰으로 돌아간다."
+        },
+        "clientTempId": "cand_26acb2027381"
+      }
+    },
+    {
+      "event_id": "evt_mpwkzbxr_17",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T11:55:26.895Z",
+      "elapsed_seconds": 379,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401326895_f8v",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl0b49_18",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T11:56:12.489Z",
+      "elapsed_seconds": 425,
+      "mode": "diverge",
+      "payload": {
+        "message": "대체 행동 환경으로 적절한 것이 무엇이 있을까?",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpwl0jcl_19",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T11:56:23.157Z",
+      "elapsed_seconds": 435,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_f532ddd738be",
+        "text": "“대체 행동/환경”은 크게 3축으로 벌려보면 좋아요: (1) 손을 바쁘게(촉각/행동 대체) (2) 머리를 진정시키게(정서/불안 대체) (3) 접근을 불편하게(물리/디지털 환경 대체). \n\n먼저 확인하고 싶은 건: 사용자가 폰을 잡는 ‘마지막 트리거’가 뭐예요? 예) 심심함/외로움, 불안(내일 걱정), 업무 대기, 자동재생 습관. 트리거마다 적절한 대체가 완전히 달라져서요.\n\n그리고 “대체”가 꼭 ‘행동’일 필요는 없고, 침대/조명/소리/폰의 위치 같은 ‘환경’도 대체가 될 수 있어요. 사용자가 침대에 누운 상태에서 가능한 대체여야 하나요, 아니면 침대에 가기 전에 루틴으로 빼도 되나요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_18a12861c1fe",
+            "type": "question",
+            "content": "사용자가 수면 전 폰으로 돌아가는 ‘주된 트리거’는 무엇인가? (심심함/불안/업무대기/습관/외로움 등)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401303394_zb1",
+                "relation": "expands",
+                "label": "대체 행동/환경 설계의 분기점"
+              }
+            ],
+            "rationale": "트리거를 특정하면 ‘대체 행동’ 후보가 무작위 나열이 아니라 상황별로 갈라져 탐색 폭이 넓어집니다."
+          },
+          {
+            "clientTempId": "cand_f99b46b454ec",
+            "type": "cluster",
+            "content": "대체 개입 유형 클러스터: 행동(손/몸) 대체 · 정서(불안/진정) 대체 · 환경(접근성/마찰) 대체",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401109128_d2o",
+                "relation": "belongs_to",
+                "label": "대안/환경 변경 정리"
+              }
+            ],
+            "rationale": "‘대체’ 아이디어를 생성하기 전에 렌즈를 만들어두면, 이후에 나온 아이디어들을 빠르게 분류/확장할 수 있어요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": "scamper",
+          "suggested_mode": null,
+          "reason": "발산 모드인데 아이디어가 ‘차단/습관/인센티브/환경변경’ 같은 익숙한 메커니즘 묶음에 머물러 있고, 사용자가 지금 ‘대체 행동/환경’이라는 구체 요소를 찾고 있어 새로운 각도(대체·결합·반전·유추)로 옵션 폭을 넓히는 개입이 다음 움직임에 가장 도움 됩니다."
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwl0r34_20",
+      "event_type": "auto_action_triggered",
+      "timestamp": "2026-06-02T11:56:33.184Z",
+      "elapsed_seconds": 445,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_2d8986b62d07",
+        "function": "scamper",
+        "reason": "발산 모드인데 아이디어가 ‘차단/습관/인센티브/환경변경’ 같은 익숙한 메커니즘 묶음에 머물러 있고, 사용자가 지금 ‘대체 행동/환경’이라는 구체 요소를 찾고 있어 새로운 각도(대체·결합·반전·유추)로 옵션 폭을 넓히는 개입이 다음 움직임에 가장 도움 됩니다.",
+        "text": "Assumption 5에서 ‘대체 행동/환경이 없다’가 전제인데, 순서를 뒤집어보면 어떨까요: 사용자가 폰을 잡기 전에 이미 ‘대체 행동’이 시작된 상태라면 폰 사용은 어떤 역할로 밀려나야 하나요? 즉, ‘폰을 줄이는 것’이 목표가 아니라 ‘잠들기 직전의 루틴을 폰이 끼어들기 어렵게 설계’가 목표라면, 폰은 언제/어떻게 자연스럽게 늦게 등장하도록 재배치될 수 있나요? 그리고 그 재배치를 가능하게 하는 주체가 사용자 본인이 아니라 타인(가족/룸메이트)이나 사물(조명/침구/문/충전기)이라면 어떤 변화가 생기나요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_84b54c8e296e",
+            "type": "question",
+            "content": "‘폰을 줄이기’가 아니라 ‘폰이 등장하는 타이밍을 뒤로 미루기’가 목표라면, 잠들기 전 루틴의 순서/주체를 어떻게 뒤집어야 할까?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401303394_zb1",
+                "relation": "reframes",
+                "label": "순서/주체 반전"
+              },
+              {
+                "targetNodeId": "node_1780400955063_ebn",
+                "relation": "reframes",
+                "label": "목표 재정의"
+              }
+            ],
+            "rationale": "현재 아이디어가 차단·인센티브·환경변경 같은 익숙한 개입에 머물러 있어, ‘사용자가 폰을 집는 순간’ 이후를 다루는 전제를 흔들 필요가 있습니다. 루틴의 순서와 주체를 반전시키면 ‘대체 행동/환경’이 사후 대책이 아니라 선행 조건이 되며, 새로운 개입 지점(타이밍, 역할, 책임자)을 열어 발산 폭을 넓힙니다."
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpwl16o1_21",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T11:56:53.377Z",
+      "elapsed_seconds": 466,
+      "mode": "diverge",
+      "payload": {
+        "message": "잠들기 직전의 루틴을 폰이 끼어들기 어렵게 설계가 목표",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpwl1fnz_22",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T11:57:05.039Z",
+      "elapsed_seconds": 477,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_c4ab95b34f93",
+        "text": "목표가 ‘폰 사용을 줄이기’가 아니라 ‘루틴에 폰이 끼어들 틈을 구조적으로 없애기’라면, 먼저 루틴을 **침투 지점** 기준으로 쪼개보는 게 좋아요. 보통 폰이 끼어드는 순간은 (1) 침대에 눕고 손이 비는 순간 (2) 불안/심심함이 올라오는 순간 (3) “알림 확인만” 하려는 순간 (4) 자동재생/무한스크롤이 시작되는 순간 중 하나예요.\n\n이 중에서 당신이 막고 싶은 ‘대표 침투 지점’ 하나만 고르면, 대체 행동/환경을 훨씬 다양하게 벌릴 수 있어요. 지금은 어느 순간이 제일 크나요? (눕기 직후 / 잠들기 전 불안 / 알림 확인 / 영상·SNS 흐름)",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_d48c086cbe35",
+            "type": "question",
+            "content": "폰이 ‘끼어드는’ 정확한 침투 지점은 언제인가? (눕기 직후/불안·심심함/알림 확인/자동재생·무한스크롤 등)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401303394_zb1",
+                "relation": "expands",
+                "label": "대체 행동/환경을 트리거별로 분기"
+              }
+            ],
+            "rationale": "Assumption 5(대체 행동/환경 부재)를 더 구체화하면, 같은 ‘대체’라도 어떤 종류가 먹히는지(정서/행동/물리적 마찰) 방향이 갈라져요."
+          },
+          {
+            "clientTempId": "cand_e08dc4aa1a04",
+            "type": "constraint",
+            "content": "개입은 ‘잠들기 직전’에만 가능한가, 아니면 침대에 가기 전(10~30분 전)부터 루틴을 설계해도 되는가?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780400955063_ebn",
+                "relation": "expands",
+                "label": "개입 타이밍 범위"
+              }
+            ],
+            "rationale": "개입 타이밍을 넓힐 수 있으면(침대 밖/침대 전), 폰이 끼어들기 어렵게 만드는 ‘환경 재배치’ 옵션이 크게 늘어나요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "judge skipped: auto action cooldown"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwl2rhd_23",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-02T11:58:07.009Z",
+      "elapsed_seconds": 539,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401487007_7uu",
+          "type": "question",
+          "content": "폰이 ‘끼어드는’ 정확한 침투 지점은 언제인가? (눕기 직후/불안·심심함/알림 확인/자동재생·무한스크롤 등)"
+        },
+        "clientTempId": "cand_d48c086cbe35"
+      }
+    },
+    {
+      "event_id": "evt_mpwl3tuw_24",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T11:58:56.744Z",
+      "elapsed_seconds": 589,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401326895_f8v",
+          "content": "누운 직후 심심함, 핸드폰 잠깐만 해볼까\"? 머 이런거",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl4lal_25",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T11:59:32.301Z",
+      "elapsed_seconds": 625,
+      "mode": "diverge",
+      "payload": {
+        "message": "이걸 어케 해결하는게 좋을까",
+        "attached_nodes": [
+          {
+            "id": "node_1780401326895_f8v",
+            "label": "IDEA 6",
+            "content": "누운 직후 심심함, 핸드폰 잠깐만 해볼까\"? 머 이런거",
+            "type": "idea"
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpwl4vvb_26",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T11:59:46.007Z",
+      "elapsed_seconds": 638,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_8f54d296dc7d",
+        "text": "지금 적어주신 “눕자마자 심심해서 폰을 집는 순간”을 해결하려면, 바로 ‘해결책’을 고르기 전에 **그 순간을 더 쪼개서** 폰이 끼어드는 ‘틈’의 종류를 몇 가지로 벌려보는 게 좋아요(그래야 여러 방향으로 설계가 열려요).\n\n눕기 직후 심심함이란 게 실제로는 보통 3~4가지로 갈라져요:\n- **자극 부족**(손/눈이 비어서)\n- **정서**(외로움·불안·생각 과다)\n- **기다림**(연락/업무/내일 일정 걱정)\n- **습관 트리거**(침대=폰이라는 자동 연결)\n\n여기서 하나만 고르면, ‘폰이 끼어들기 어렵게’ 만드는 환경/루틴 개입이 완전히 달라져요.\n\n지금 당신이 말한 “심심함”은 위 4개 중에 어디에 가장 가까워요? 하나만 골라줄래요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_459c6bd63708",
+            "type": "question",
+            "content": "‘눕기 직후 심심함’은 어떤 결핍인가? (자극부족/정서(외로움·불안)/기다림(연락·업무)/습관 트리거)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401326895_f8v",
+                "relation": "expands",
+                "label": "심심함 분해"
+              }
+            ],
+            "rationale": "‘심심함’을 유형으로 쪼개면, 같은 목표(폰 침투 차단)라도 전혀 다른 개입 방향(촉각 대체/정서 진정/기다림 처리/습관 재연결)을 동시에 열어둘 수 있어요."
+          },
+          {
+            "clientTempId": "cand_4a6431f0d801",
+            "type": "assumption",
+            "content": "눕기 직후 폰을 집는 행동은 ‘결핍(자극/정서/기다림)’을 즉시 채우는 가장 쉬운 수단이라서 발생한다.",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401303394_zb1",
+                "relation": "expands",
+                "label": "결핍 관점"
+              }
+            ],
+            "rationale": "기존 전제(대체 행동/환경이 없다)를 ‘어떤 결핍을 채우려는가’로 재표현하면, 대체를 ‘행동’뿐 아니라 ‘감정/기다림 처리/습관 연결’까지 확장할 수 있어요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "blind_spot_check skipped: cooldown"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwl598e_27",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-02T12:00:03.326Z",
+      "elapsed_seconds": 656,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401603325_j4j",
+          "type": "question",
+          "content": "‘눕기 직후 심심함’은 어떤 결핍인가? (자극부족/정서(외로움·불안)/기다림(연락·업무)/습관 트리거)"
+        },
+        "clientTempId": "cand_459c6bd63708"
+      }
+    },
+    {
+      "event_id": "evt_mpwl5bav_28",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T12:00:06.007Z",
+      "elapsed_seconds": 658,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401606007_ny1",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl5glp_29",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T12:00:12.877Z",
+      "elapsed_seconds": 665,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401606007_ny1",
+          "content": "자극 부족~",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl5n7m_30",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T12:00:21.442Z",
+      "elapsed_seconds": 674,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401621442_3gn",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl65v4_31",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T12:00:45.616Z",
+      "elapsed_seconds": 698,
+      "mode": "diverge",
+      "payload": {
+        "message": "이걸 해결하기 위한 방법\n1. 오디오\n2.?",
+        "attached_nodes": [
+          {
+            "id": "node_1780401606007_ny1",
+            "label": "IDEA 9",
+            "content": "자극 부족~",
+            "type": "idea"
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpwl6dwv_32",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T12:00:56.047Z",
+      "elapsed_seconds": 708,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_d8eb912d4d11",
+        "text": "오디오를 1번으로 둔 건 좋아요(‘자극 부족’을 소리로 메우는 방향). 2번을 벌릴 때는 ‘자극의 채널’을 바꿔보면 빨리 확장돼요: 시각(빛/화면), 촉각(손), 공간(폰 거리), 사회(타인), 시간(루틴). \n\n오디오가 ‘대체 자극’이라면, 2번은 ‘폰을 집기 어렵게 만드는 마찰’일지, ‘손을 바쁘게 하는 촉각 대체’일지, ‘빛/환경으로 졸림을 유도’일지 중 어떤 축이 더 끌리나요? 하나만 고르면 다음 아이디어가 연쇄로 붙어요.",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_e8075dd1effc",
+            "type": "cluster",
+            "content": "‘자극 부족’ 대체 채널 클러스터: 청각(오디오) / 촉각(손) / 시각(빛·화면) / 공간(폰 거리) / 사회(타인) / 시간(루틴)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401606007_ny1",
+                "relation": "belongs_to",
+                "label": "대체 채널로 확장"
+              }
+            ],
+            "rationale": "‘2.?’를 무작정 채우기보다, 어떤 감각/환경 채널로 자극을 대체할지 구조를 만들어 다양한 방향을 안전하게 벌릴 수 있어요."
+          },
+          {
+            "clientTempId": "cand_5e29002c0e0d",
+            "type": "question",
+            "content": "오디오는 ‘대체 자극’인가, ‘진정(불안/생각 차단)’인가? 둘 중 무엇을 우선 해결하려는가?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401606007_ny1",
+                "relation": "expands",
+                "label": "자극 vs 진정"
+              }
+            ],
+            "rationale": "오디오도 목적이 달라지면 형태가 완전히 달라져서(재미/몰입 vs 안정/수면 유도), 2번 후보군이 달라져요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "blind_spot_check skipped: cooldown"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwl6r2a_33",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-02T12:01:13.090Z",
+      "elapsed_seconds": 725,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401673090_2lt",
+          "type": "question",
+          "content": "오디오는 ‘대체 자극’인가, ‘진정(불안/생각 차단)’인가? 둘 중 무엇을 우선 해결하려는가?"
+        },
+        "clientTempId": "cand_5e29002c0e0d"
+      }
+    },
+    {
+      "event_id": "evt_mpwl6wum_34",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T12:01:20.590Z",
+      "elapsed_seconds": 733,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401680590_old",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas_child",
+        "parent_id": "node_1780401673090_2lt"
+      }
+    },
+    {
+      "event_id": "evt_mpwl71nt_35",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T12:01:26.825Z",
+      "elapsed_seconds": 739,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401680590_old",
+          "content": "대체 자극",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl7fy9_36",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-02T12:01:45.345Z",
+      "elapsed_seconds": 758,
+      "mode": "diverge",
+      "payload": {
+        "message": "그래서 대체자극 뭐 어쩌라고..?",
+        "attached_nodes": [
+          {
+            "id": "node_1780401680590_old",
+            "label": "IDEA 12",
+            "content": "대체 자극",
+            "type": "idea"
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpwl7mcq_37",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-02T12:01:53.642Z",
+      "elapsed_seconds": 766,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_6604b8f42acf",
+        "text": "지금 “대체자극”이 답답한 이유는, 그게 ‘뭘로 대체하라’가 아니라 **어떤 결핍을 메우는지**가 안 정해져서예요. 대체자극은 그냥 카테고리(라벨)고, 다음 행동은 “폰이 해주던 역할”을 하나 골라서 그 역할만 다른 방식으로 채우는 거예요.\n\n딱 1개만 골라볼래요? 눕기 직후 폰이 해주던 역할이 뭐였나요:\nA) 심심함/자극(손·눈이 비어서)  B) 불안/생각 차단(진정)  C) 기다림(연락·업무 확인)  D) 습관(그냥 자동)\n\nA/B/C/D 중 하나만 주면, 오디오(1) 말고도 ‘2번 축’이 자연스럽게 열려요.",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_330050612a7d",
+            "type": "question",
+            "content": "‘눕기 직후’ 폰이 해주던 역할은 무엇인가? (자극/진정/기다림-확인/습관)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401680590_old",
+                "relation": "expands",
+                "label": "대체자극의 역할 정의"
+              },
+              {
+                "targetNodeId": "node_1780401673090_2lt",
+                "relation": "answers",
+                "label": "자극 vs 진정 우선순위"
+              }
+            ],
+            "rationale": "‘대체자극’이 구체 행동으로 안 내려오는 병목을 풀기 위해, 폰의 ‘기능적 역할’을 먼저 확정하게 해줍니다."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": "challenger",
+          "suggested_mode": null,
+          "reason": "사용자가 ‘대체자극=오디오’로 빠르게 고정되고(고착), 무엇을 더 하라는지 혼란/짜증을 표현해 구조적 다음 कदम이 필요합니다. 현재 캔버스는 침투지점·결핍(자극부족) 한 축에 치우쳐 있고(다양성 부족), 핵심 가정(의지는 있으나 대체행동/환경 부재)도 충분히 검증·반박되지 않았습니다. 따라서 오디오/대체자극 전제를 흔들고(예: 진정 vs 자극, 마찰/환경개입, 사회적/물리적 대안) 다른 메커니즘을 강제로 열어주는 challenger 개입이 적절합니다."
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpwl7t8r_38",
+      "event_type": "auto_action_triggered",
+      "timestamp": "2026-06-02T12:02:02.571Z",
+      "elapsed_seconds": 775,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_521e55d56d72",
+        "function": "challenger",
+        "reason": "사용자가 ‘대체자극=오디오’로 빠르게 고정되고(고착), 무엇을 더 하라는지 혼란/짜증을 표현해 구조적 다음 कदम이 필요합니다. 현재 캔버스는 침투지점·결핍(자극부족) 한 축에 치우쳐 있고(다양성 부족), 핵심 가정(의지는 있으나 대체행동/환경 부재)도 충분히 검증·반박되지 않았습니다. 따라서 오디오/대체자극 전제를 흔들고(예: 진정 vs 자극, 마찰/환경개입, 사회적/물리적 대안) 다른 메커니즘을 강제로 열어주는 challenger 개입이 적절합니다.",
+        "text": "지금 캔버스는 Assumption 5(의지는 있으나 대체 행동/환경이 없어 폰으로 돌아간다)를 거의 사실처럼 전제하고, 그래서 ‘대체자극=오디오’로 급히 수렴하고 있어요. 그런데 ‘의지’가 실제로 있는지, 혹은 사용이 불안·회피·습관 같은 다른 동력인지 반박이 없고, 그 순간 사용자가 원하는 게 자극인지 진정인지도 아직 확정되지 않았습니다. 이 문제를 계속 ‘대체행동/자극 부족’으로만 설명해야 하는 근거가 뭐죠?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_006c660838a2",
+            "type": "question",
+            "content": "사용자가 폰을 잡는 이유를 ‘대체 행동/환경 부재’가 아니라 ‘의지 자체가 약함’ 또는 ‘불안·회피·습관’으로 설명하면, 현재 프레이밍(대체자극/오디오)은 어떻게 무너지나요?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780401303394_zb1",
+                "relation": "conflicts",
+                "label": "의지+대체행동 부재 전제 흔들기"
+              }
+            ],
+            "rationale": "‘의지는 있다’와 ‘대체행동만 제공하면 된다’는 전제가 검증되지 않은 채 지배하고 있어, 다른 원인(정서/회피/습관/의지 부재)을 배제하는 고착을 만들고 있다."
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpwl7u3d_39",
+      "event_type": "node_candidate_dismissed",
+      "timestamp": "2026-06-02T12:02:03.673Z",
+      "elapsed_seconds": 776,
+      "mode": "diverge",
+      "payload": {
+        "clientTempId": "cand_006c660838a2",
+        "content": "사용자가 폰을 잡는 이유를 ‘대체 행동/환경 부재’가 아니라 ‘의지 자체가 약함’ 또는 ‘불안·회피·습관’으로 설명하면, 현재 프레이밍(대체자극/오디오)은 어떻게 무너지나요?"
+      }
+    },
+    {
+      "event_id": "evt_mpwl805f_40",
+      "event_type": "node_created",
+      "timestamp": "2026-06-02T12:02:11.523Z",
+      "elapsed_seconds": 784,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401731523_koq",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas_child",
+        "parent_id": "node_1780401606007_ny1"
+      }
+    },
+    {
+      "event_id": "evt_mpwl8jcr_41",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-02T12:02:36.411Z",
+      "elapsed_seconds": 809,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780401731523_koq",
+          "content": "오디오로 도파민을 채울 수 있다! 명상 오디오~",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpwl9x6x_42",
+      "event_type": "session_finished",
+      "timestamp": "2026-06-02T12:03:41.001Z",
+      "elapsed_seconds": 873,
+      "mode": "diverge",
+      "payload": {
+        "duration_seconds": 859,
+        "summary": {
+          "title": "눕기 직후 침투 지점 차단 루틴 설계",
+          "flow": [
+            "처음에는 ‘수면 전 핸드폰 사용 시간 줄이기 서비스’라는 큰 주제를 세우고, 기존 기능/서비스(스크린타임·방해금지·차단앱)를 빠르게 스캔했어요.",
+            "기존 서비스와 다른 필요성을 찾기 위해 강제 차단·습관형·인센티브(게임화)·환경 변경·수면 데이터 연동 등 새 개입 방향을 확장했어요.",
+            "핵심 가설로 ‘사용자는 줄이고 싶지만 그 순간 대체 행동/환경이 없어 폰으로 돌아간다’를 놓고, 폰이 끼어드는 ‘침투 지점’을 특정해야 한다는 흐름으로 전환했어요.",
+            "‘눕기 직후 심심함’이라는 대표 침투 지점을 잡고, 그 심심함을 결핍(자극부족/정서/기다림/습관 트리거)으로 분해했어요.",
+            "수렴 단계에서 대체 수단으로 ‘오디오(명상 등)’가 떠올랐고, 오디오가 대체 자극인지 진정 목적인지 우선순위를 정해야 한다는 질문과 함께 세션이 마무리됐어요."
+          ],
+          "key_nodes": [
+            "node_1780400955063_ebn",
+            "node_1780401303394_zb1",
+            "node_1780401487007_7uu",
+            "node_1780401603325_j4j",
+            "node_1780401731523_koq"
+          ],
+          "open_questions": [
+            "폰이 ‘끼어드는’ 정확한 침투 지점은 언제인가(눕기 직후/불안·심심함/알림 확인/자동재생·무한스크롤 등)?",
+            "‘눕기 직후 심심함’은 어떤 결핍인가(자극부족/정서(외로움·불안)/기다림(연락·업무)/습관 트리거)?",
+            "오디오는 ‘대체 자극’인가 ‘진정(불안/생각 차단)’인가, 무엇을 우선 해결하려는가?"
+          ],
+          "next_steps": [
+            "타깃 침투 지점을 1개로 확정하기 위해 ‘눕기 직후/알림 확인/자동재생·무한스크롤/불안’ 중 대표 시나리오를 선택하고 그 순간의 행동 흐름을 짧게 서술해요.",
+            "Assumption(의지는 있으나 대체 행동/환경이 없어 돌아간다)을 검증하기 위해, 사용자가 폰을 집는 이유가 ‘의지 부족’이 아니라 ‘불안/회피/습관’일 가능성을 포함해 반례 질문을 정리해요.",
+            "‘심심함’ 분해 결과(자극부족/정서/기다림/습관) 중 1개를 선택해, 그 결핍을 메우는 대체 개입 후보(오디오 포함)를 2~3개로 구체화해요.",
+            "오디오 아이디어(node_1780401731523_koq)에 대해 ‘대체 자극’ vs ‘진정’ 중 우선 목표를 정하고, 목표에 맞는 콘텐츠/재생 타이밍을 루틴 내에 어디에 둘지(침투 지점 앞) 배치안을 만들어봐요."
+          ]
+        }
+      }
+    }
+  ]
+}

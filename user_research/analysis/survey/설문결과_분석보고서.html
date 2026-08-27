@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>설문결과 분석보고서</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #6b7280;
+      --line: #d8dee6;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --general: #577590;
+      --system: #2a9d8f;
+      --good: #177245;
+      --bad: #b34334;
+      --warn: #a06000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.58;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 28px 72px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      color: var(--system);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 10px;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 8px 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    section {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(31, 41, 51, 0.05);
+    }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .kpi {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+    .kpi .num {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .kpi .label {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+    .callouts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .callout {
+      border-left: 4px solid var(--line);
+      padding: 12px 14px;
+      background: #fbfcfe;
+      border-radius: 0 8px 8px 0;
+    }
+    .callout.goodish { border-color: var(--good); }
+    .callout.badish { border-color: var(--bad); }
+    .callout.warnish { border-color: var(--warn); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      color: #374151;
+      background: #f0f4f8;
+      font-size: 13px;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 6px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+    .dot.general { background: var(--general); }
+    .dot.system { background: var(--system); }
+    .chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .axis, .grid {
+      stroke: #d5dbe3;
+      stroke-width: 1;
+    }
+    .grid {
+      opacity: .7;
+    }
+    .label {
+      fill: #24313f;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .value, .tick {
+      fill: #64748b;
+      font-size: 12px;
+    }
+    .tick.strong {
+      fill: #374151;
+      font-weight: 700;
+    }
+    .general { fill: var(--general); }
+    .system { fill: var(--system); }
+    .general-point { fill: var(--general); }
+    .system-point { fill: var(--system); }
+    .slope-up, .slope-down, .slope-flat {
+      stroke-width: 2.5;
+      fill: none;
+    }
+    .slope-up { stroke: var(--good); }
+    .slope-down { stroke: var(--bad); }
+    .slope-flat { stroke: #7b8794; }
+    .delta {
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .good { color: var(--good); fill: var(--good); font-weight: 800; }
+    .bad { color: var(--bad); fill: var(--bad); font-weight: 800; }
+    .neutral { color: #6b7280; fill: #6b7280; font-weight: 800; }
+    .bar {
+      display: block;
+      width: 100%;
+      height: 10px;
+      background: #e5e9ef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+    ul.compact {
+      margin: 0;
+      padding-left: 18px;
+    }
+    ul.compact li {
+      margin: 6px 0;
+    }
+    ul.compact span {
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      main { padding: 28px 16px 48px; }
+      .kpis, .grid-2, .callouts { grid-template-columns: 1fr; }
+      section { padding: 18px; }
+      h1 { font-size: 28px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">User Research Survey</div>
+    <h1>설문결과 분석보고서</h1>
+    <p class="note">사전 설문 6명, 세션 설문 12건(참여자별 일반 채팅 1회 + AI 아이데이션 시스템 1회)을 5점 척도 기준으로 요약했습니다. 표본이 작으므로 통계적 검정보다는 방향성 파악용 기술 분석으로 읽는 것이 적절합니다.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="num">6명</span><div class="label">참여자 수</div></div>
+      <div class="kpi"><span class="num">12건</span><div class="label">세션 설문 응답</div></div>
+      <div class="kpi"><span class="num">4.33</span><div class="label">사전 AI 도움 기대 평균</div></div>
+      <div class="kpi"><span class="num">n=6</span><div class="label">조건별 대응 비교</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>핵심 요약</h2>
+    <div class="callouts">
+      <div class="callout goodish">
+        <h3>AI 시스템의 강점</h3>
+        <p>AI 도움감 +0.17, 아이디어 소유감 +0.16. 특히 사전 기대가 높았던 AI 도움감은 시스템 조건에서 근소하게 높았습니다.</p>
+      </div>
+      <div class="callout badish">
+        <h3>주요 마찰</h3>
+        <p>방향 조정 어려움 +1.33, 방향 전환 어려움 +1.00, 질문/개입 불편감 +0.67. 시스템이 탐색을 구조화하는 대신 방향 조정 부담과 불편감을 일부 키운 것으로 보입니다.</p>
+      </div>
+      <div class="callout warnish">
+        <h3>일반 채팅 우위</h3>
+        <p>전반적 만족도 -0.33, 다양한 탐색 -0.33, 탐색 방향 결정감 -0.66, 개입 타이밍 적절성 -0.50. 만족도와 재사용 의향은 전체 평균에서 일반 채팅이 더 높았습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>조건별 문항 평균</h2>
+    <p class="note">파란색은 일반 채팅, 초록색은 AI 아이데이션 시스템입니다. 부정 문항은 점수가 낮을수록 긍정적으로 해석됩니다.</p>
+    <div class="legend"><span><span class="dot general"></span>일반 채팅</span><span><span class="dot system"></span>AI 아이데이션 시스템</span></div>
+    <svg viewBox="0 0 920 562" class="chart" role="img" aria-label="조건별 문항 평균 비교"><line x1="210" y1="16" x2="850" y2="16" class="axis"/><line x1="338.0" y1="20" x2="338.0" y2="548" class="grid"/><text x="338.0" y="14" class="tick">1</text><line x1="466.0" y1="20" x2="466.0" y2="548" class="grid"/><text x="466.0" y="14" class="tick">2</text><line x1="594.0" y1="20" x2="594.0" y2="548" class="grid"/><text x="594.0" y="14" class="tick">3</text><line x1="722.0" y1="20" x2="722.0" y2="548" class="grid"/><text x="722.0" y="14" class="tick">4</text><line x1="850.0" y1="20" x2="850.0" y2="548" class="grid"/><text x="850.0" y="14" class="tick">5</text><text x="0" y="55" class="label">전반적 만족도</text><rect x="210" y="38" width="554.2" height="12" rx="3" class="general"/><rect x="210" y="55" width="512.0" height="12" rx="3" class="system"/><text x="772.2" y="48" class="value">4.33</text><text x="730.0" y="65" class="value">4.00</text><text x="0" y="97" class="label">AI 도움감</text><rect x="210" y="80" width="512.0" height="12" rx="3" class="general"/><rect x="210" y="97" width="533.8" height="12" rx="3" class="system"/><text x="730.0" y="90" class="value">4.00</text><text x="751.8" y="107" class="value">4.17</text><text x="0" y="139" class="label">아이디어 소유감</text><rect x="210" y="122" width="405.8" height="12" rx="3" class="general"/><rect x="210" y="139" width="426.2" height="12" rx="3" class="system"/><text x="623.8" y="132" class="value">3.17</text><text x="644.2" y="149" class="value">3.33</text><text x="0" y="181" class="label">다양한 탐색</text><rect x="210" y="164" width="512.0" height="12" rx="3" class="general"/><rect x="210" y="181" width="469.8" height="12" rx="3" class="system"/><text x="730.0" y="174" class="value">4.00</text><text x="687.8" y="191" class="value">3.67</text><text x="0" y="223" class="label">방향 조정 어려움</text><rect x="210" y="206" width="256.0" height="12" rx="3" class="general"/><rect x="210" y="223" width="426.2" height="12" rx="3" class="system"/><text x="474.0" y="216" class="value">2.00</text><text x="644.2" y="233" class="value">3.33</text><text x="0" y="265" class="label">방향 전환 어려움</text><rect x="210" y="248" width="298.2" height="12" rx="3" class="general"/><rect x="210" y="265" width="426.2" height="12" rx="3" class="system"/><text x="516.2" y="258" class="value">2.33</text><text x="644.2" y="275" class="value">3.33</text><text x="0" y="307" class="label">탐색 방향 결정감</text><rect x="210" y="290" width="490.2" height="12" rx="3" class="general"/><rect x="210" y="307" width="405.8" height="12" rx="3" class="system"/><text x="708.2" y="300" class="value">3.83</text><text x="623.8" y="317" class="value">3.17</text><text x="0" y="349" class="label">AI 주도/사용자 추종감</text><rect x="210" y="332" width="320.0" height="12" rx="3" class="general"/><rect x="210" y="349" width="320.0" height="12" rx="3" class="system"/><text x="538.0" y="342" class="value">2.50</text><text x="538.0" y="359" class="value">2.50</text><text x="0" y="391" class="label">개입 타이밍 적절성</text><rect x="210" y="374" width="490.2" height="12" rx="3" class="general"/><rect x="210" y="391" width="426.2" height="12" rx="3" class="system"/><text x="708.2" y="384" class="value">3.83</text><text x="644.2" y="401" class="value">3.33</text><text x="0" y="433" class="label">새 관점 제공</text><rect x="210" y="416" width="469.8" height="12" rx="3" class="general"/><rect x="210" y="433" width="448.0" height="12" rx="3" class="system"/><text x="687.8" y="426" class="value">3.67</text><text x="666.0" y="443" class="value">3.50</text><text x="0" y="475" class="label">질문/개입 불편감</text><rect x="210" y="458" width="192.0" height="12" rx="3" class="general"/><rect x="210" y="475" width="277.8" height="12" rx="3" class="system"/><text x="410.0" y="468" class="value">1.50</text><text x="495.8" y="485" class="value">2.17</text><text x="0" y="517" class="label">재사용 의향</text><rect x="210" y="500" width="554.2" height="12" rx="3" class="general"/><rect x="210" y="517" width="469.8" height="12" rx="3" class="system"/><text x="772.2" y="510" class="value">4.33</text><text x="687.8" y="527" class="value">3.67</text></svg>
+    <table><thead><tr><th>문항</th><th>방향</th><th>일반 채팅</th><th>AI 시스템</th><th>차이(B-A)</th></tr></thead><tbody><tr><td>전반적 만족도</td><td>높을수록 좋음</td><td>4.33</td><td>4.00</td><td class='bad'>-0.33</td></tr><tr><td>AI 도움감</td><td>높을수록 좋음</td><td>4.00</td><td>4.17</td><td class='good'>+0.17</td></tr><tr><td>아이디어 소유감</td><td>높을수록 좋음</td><td>3.17</td><td>3.33</td><td class='good'>+0.16</td></tr><tr><td>다양한 탐색</td><td>높을수록 좋음</td><td>4.00</td><td>3.67</td><td class='bad'>-0.33</td></tr><tr><td>방향 조정 어려움</td><td>낮을수록 좋음</td><td>2.00</td><td>3.33</td><td class='bad'>+1.33</td></tr><tr><td>방향 전환 어려움</td><td>낮을수록 좋음</td><td>2.33</td><td>3.33</td><td class='bad'>+1.00</td></tr><tr><td>탐색 방향 결정감</td><td>높을수록 좋음</td><td>3.83</td><td>3.17</td><td class='bad'>-0.66</td></tr><tr><td>AI 주도/사용자 추종감</td><td>낮을수록 좋음</td><td>2.50</td><td>2.50</td><td class='neutral'>0.00</td></tr><tr><td>개입 타이밍 적절성</td><td>높을수록 좋음</td><td>3.83</td><td>3.33</td><td class='bad'>-0.50</td></tr><tr><td>새 관점 제공</td><td>높을수록 좋음</td><td>3.67</td><td>3.50</td><td class='bad'>-0.17</td></tr><tr><td>질문/개입 불편감</td><td>낮을수록 좋음</td><td>1.50</td><td>2.17</td><td class='bad'>+0.67</td></tr><tr><td>재사용 의향</td><td>높을수록 좋음</td><td>4.33</td><td>3.67</td><td class='bad'>-0.66</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>묶음 지표 비교</h2>
+    <p class="note">부정 문항은 역코딩해 같은 방향으로 묶었습니다. 따라서 이 표에서는 모든 지표가 높을수록 긍정적입니다.</p>
+    <table><thead><tr><th>묶음 지표</th><th>일반 채팅</th><th>AI 시스템</th><th>차이(B-A)</th></tr></thead><tbody><tr><td>만족/재사용</td><td>4.22</td><td>3.94</td><td class='bad'>-0.28</td></tr><tr><td>주도감/통제감</td><td>3.62</td><td>3.17</td><td class='bad'>-0.45</td></tr><tr><td>탐색/새로움</td><td>3.78</td><td>3.28</td><td class='bad'>-0.50</td></tr><tr><td>개입 편안함</td><td>4.50</td><td>3.83</td><td class='bad'>-0.67</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>개인별 반응 차이</h2>
+    <p class="note">선 그래프는 만족도 변화이며, 오른쪽 핵심 변화는 만족도·재사용 의향·탐색 방향 결정감의 평균 차이(B-A)입니다.</p>
+    <svg viewBox="0 0 780 336" class="chart participant-chart" role="img" aria-label="개인별 만족도 변화"><text x="230" y="18" class="tick strong">일반 채팅</text><text x="610" y="18" class="tick strong">AI 아이데이션 시스템</text><text x="0" y="62" class="label">소미건</text><line x1="230" y1="50.0" x2="610" y2="44.0" class="slope-up"/><circle cx="230" cy="50.0" r="5" class="general-point"/><circle cx="610" cy="44.0" r="5" class="system-point"/><text x="202" y="54.0" class="value">4</text><text x="624" y="48.0" class="value">5</text><text x="690" y="62" class="delta good">+1.00</text><text x="0" y="110" class="label">황지웅</text><line x1="230" y1="92.0" x2="610" y2="110.0" class="slope-down"/><circle cx="230" cy="92.0" r="5" class="general-point"/><circle cx="610" cy="110.0" r="5" class="system-point"/><text x="202" y="96.0" class="value">5</text><text x="624" y="114.0" class="value">2</text><text x="690" y="110" class="delta bad">-2.33</text><text x="0" y="158" class="label">박재성</text><line x1="230" y1="152.0" x2="610" y2="146.0" class="slope-up"/><circle cx="230" cy="152.0" r="5" class="general-point"/><circle cx="610" cy="146.0" r="5" class="system-point"/><text x="202" y="156.0" class="value">3</text><text x="624" y="150.0" class="value">4</text><text x="690" y="158" class="delta bad">-0.33</text><text x="0" y="206" class="label">김기환</text><line x1="230" y1="188.0" x2="610" y2="194.0" class="slope-down"/><circle cx="230" cy="188.0" r="5" class="general-point"/><circle cx="610" cy="194.0" r="5" class="system-point"/><text x="202" y="192.0" class="value">5</text><text x="624" y="198.0" class="value">4</text><text x="690" y="206" class="delta bad">-1.33</text><text x="0" y="254" class="label">이윤주</text><line x1="230" y1="236.0" x2="610" y2="242.0" class="slope-down"/><circle cx="230" cy="236.0" r="5" class="general-point"/><circle cx="610" cy="242.0" r="5" class="system-point"/><text x="202" y="240.0" class="value">5</text><text x="624" y="246.0" class="value">4</text><text x="690" y="254" class="delta bad">-1.00</text><text x="0" y="302" class="label">한예진</text><line x1="230" y1="290.0" x2="610" y2="284.0" class="slope-up"/><circle cx="230" cy="290.0" r="5" class="general-point"/><circle cx="610" cy="284.0" r="5" class="system-point"/><text x="202" y="294.0" class="value">4</text><text x="624" y="288.0" class="value">5</text><text x="690" y="302" class="delta good">+0.67</text></svg>
+    <table><thead><tr><th>참여자</th><th>만족도 A→B</th><th>재사용 A→B</th><th>방향 결정감 A→B</th><th>핵심 변화</th></tr></thead><tbody><tr><td>소미건</td><td>4 → 5</td><td>4 → 5</td><td>3 → 4</td><td class='good'>+1.00</td></tr><tr><td>황지웅</td><td>5 → 2</td><td>5 → 2</td><td>2 → 1</td><td class='bad'>-2.33</td></tr><tr><td>박재성</td><td>3 → 4</td><td>4 → 3</td><td>4 → 3</td><td class='bad'>-0.33</td></tr><tr><td>김기환</td><td>5 → 4</td><td>4 → 4</td><td>5 → 2</td><td class='bad'>-1.33</td></tr><tr><td>이윤주</td><td>5 → 4</td><td>5 → 3</td><td>5 → 5</td><td class='bad'>-1.00</td></tr><tr><td>한예진</td><td>4 → 5</td><td>4 → 5</td><td>4 → 4</td><td class='good'>+0.67</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>AI 시스템 전용 문항</h2>
+    <p class="note">시스템 조건에서만 응답한 문항입니다. Challenger 흐름 방해는 낮을수록 좋고, 나머지는 높을수록 좋습니다.</p>
+    <table><thead><tr><th>시스템 전용 문항</th><th>평균</th><th>해석 방향</th><th>분포</th></tr></thead><tbody><tr><td>시스템 동작 예측 가능성</td><td>2.83</td><td>높을수록 좋음</td><td><span class="bar"><span style="width:56.6%;background:#2f7d66"></span></span></td></tr><tr><td>Challenger 흐름 방해</td><td>1.83</td><td>낮을수록 좋음</td><td><span class="bar"><span style="width:36.6%;background:#9a5b4f"></span></span></td></tr><tr><td>발산-수렴 전환 자연스러움</td><td>3.67</td><td>높을수록 좋음</td><td><span class="bar"><span style="width:73.4%;background:#2f7d66"></span></span></td></tr><tr><td>SCAMPER/Challenger 도움감</td><td>4.00</td><td>높을수록 좋음</td><td><span class="bar"><span style="width:80.0%;background:#2f7d66"></span></span></td></tr></tbody></table>
+    <p class="note">SCAMPER/Challenger 도움감 평균은 4.00으로 높지만, 시스템 동작 예측 가능성은 2.83으로 낮아 기능 가치는 있으나 작동 방식의 투명성이 보완 포인트로 보입니다.</p>
+  </section>
+
+  <section>
+    <h2>사전 설문 배경</h2>
+    <div class="grid-2">
+      <div>
+        <h3>AI 챗봇 사용 빈도</h3>
+        <ul class="compact"><li><b>자주 사용</b> <span>4명</span></li><li><b>가끔 사용</b> <span>2명</span></li></ul>
+      </div>
+      <div>
+        <h3>아이데이션 방법</h3>
+        <ul class="compact"><li><b>디지털 툴 (Figma</b> <span>3명</span></li><li><b>Miro 등)</b> <span>3명</span></li><li><b>혼자 생각</b> <span>3명</span></li><li><b>팀 브레인스토밍</b> <span>3명</span></li><li><b>마인드맵</b> <span>2명</span></li><li><b>포스트잇</b> <span>1명</span></li></ul>
+      </div>
+    </div>
+    <h3>아이데이션에서 어렵다고 응답한 지점</h3>
+    <ul class="compact"><li>참신한 아이디어가 떠오르지 않음</li><li>어떤 특정 아이디어를 생각하면, 그 아이디어에서 벗어난 다른 방향의 아이디어가 잘 떠오르지 않는다.</li><li>아이데이션은 괜찮은 편</li><li>실행계획</li><li>일상 속 페인 포인트를 갑자기 생각해내기 어렵다</li><li>이 아이디어가 왜 필요한지, 배경에 대해 분석을 열심히 하다가 솔루션 아이데이션을 할 때 그래서 뭐가 필요한지 방향성을 잃어버릴 때가 많다</li></ul>
+  </section>
+
+  <section>
+    <h2>해석 메모</h2>
+    <p>이번 설문만 보면 AI 아이데이션 시스템은 “기능적 도움”은 확인되지만, 전체 경험 만족도에서는 일반 채팅을 넘어서지 못했습니다. 특히 방향 조정 어려움, 방향 전환 어려움, 불편감이 시스템 조건에서 증가해 구조화된 개입이 일부 참여자에게는 인지적 부담으로 작동했을 가능성이 큽니다.</p>
+    <p>다만 개인별 차이가 커서 평균만으로 결론내리기 어렵습니다. 소미건·한예진처럼 시스템에서 만족도가 오른 참여자가 있는 반면, 황지웅은 일반 채팅 선호가 매우 강했습니다. 따라서 후속 분석에서는 코딩 결과와 사후 인터뷰를 개인 단위로 붙여 “어떤 사용자에게 스캐폴딩이 도움/부담이 되는가”를 보는 것이 더 설득력 있어 보입니다.</p>
+  </section>
+
+  <p class="footer">생성 기준: 아이데이션 및 AI 도구 경험 사전 설문(응답).xlsx, 세션설문 응답.xlsx / 점수 범위 1-5</p>
+</main>
+</body>
+</html>

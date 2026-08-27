@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdeaFlow: Designing an AI-Scaffolded Ideation System through Diverge–Converge Support</title>
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Typography ── */
+  :root {
+    --serif: 'Georgia', 'Times New Roman', serif;
+    --sans:  -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --body-size: 10.5pt;
+    --small-size: 9pt;
+    --col-gap: 24px;
+    --page-w: 178mm;
+  }
+
+  body {
+    font-family: var(--serif);
+    font-size: var(--body-size);
+    line-height: 1.6;
+    color: #111;
+    background: #fff;
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 24mm 16mm 20mm;
+  }
+
+  /* ── Title block ── */
+  .title-block { text-align: center; margin-bottom: 20px; }
+
+  .paper-title {
+    font-family: var(--serif);
+    font-size: 18pt;
+    font-weight: bold;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .author-block {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  .author-block .names { font-weight: 600; margin-bottom: 3px; }
+  .author-block .affil { color: #555; }
+
+  /* ── Abstract ── */
+  .abstract-wrap {
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 32px;
+    margin-bottom: 20px;
+  }
+
+  .abstract-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 6px;
+  }
+
+  .abstract-text { font-size: 9.5pt; line-height: 1.65; text-align: justify; }
+  .keywords-line { font-size: 9pt; margin-top: 8px; }
+  .keywords-line strong { font-family: var(--sans); font-weight: 700; }
+
+  /* ── Two-column body (auto-balanced) ── */
+  .body-cols {
+    column-count: 2;
+    column-gap: var(--col-gap);
+  }
+
+  /* Span both columns */
+  .full-width { column-span: all; }
+
+  /* ── Section headings ── */
+  h2 {
+    column-span: all;
+    font-family: var(--sans);
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: #000;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 10pt;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: #000;
+    break-after: avoid;
+  }
+
+  /* ── Body text ── */
+  p {
+    font-size: var(--body-size);
+    text-align: justify;
+    margin-bottom: 8px;
+    hyphens: auto;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* ── Quotes ── */
+  blockquote {
+    border-left: 2px solid #999;
+    padding: 4px 10px;
+    margin: 8px 4px;
+    font-style: italic;
+    font-size: 9.5pt;
+    color: #333;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+
+  blockquote .src {
+    display: block;
+    font-style: normal;
+    font-size: 8.5pt;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* ── Tables ── */
+  .tbl-wrap { margin: 12px 0; overflow-x: auto; break-inside: avoid; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    font-family: var(--sans);
+  }
+
+  .tbl-caption {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+    color: #111;
+  }
+
+  thead tr { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+  th { padding: 5px 8px; font-weight: 700; text-align: left; vertical-align: bottom; }
+  td { padding: 4px 8px; vertical-align: top; border-bottom: none; }
+  tbody tr:last-child td { border-bottom: 1px solid #333; }
+
+  /* ── Inline code / labels ── */
+  code {
+    font-family: 'Menlo', 'Consolas', monospace;
+    font-size: 8.5pt;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  /* ── Figures ── */
+  .figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+  .figure-wide { column-span: all; }
+  .figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid #ddd; }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 8pt;
+    text-align: center;
+    margin-top: 6px;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  /* ── References ── */
+  .ref-list { list-style: none; padding: 0; counter-reset: refnum; }
+
+  .ref-list li {
+    counter-increment: refnum;
+    font-size: 8.5pt;
+    padding: 2px 0 2px 22px;
+    position: relative;
+    text-align: left;
+    margin-bottom: 4px;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  .ref-list li::before {
+    content: '[' counter(refnum) ']';
+    position: absolute;
+    left: 0;
+    font-family: var(--sans);
+    font-size: 8pt;
+    color: #555;
+  }
+
+  /* In-text citation */
+  .cit { font-size: 8.5pt; }
+
+  /* ── Print ── */
+  @media print {
+    body { font-size: 10pt; }
+    .page { padding: 20mm 14mm 18mm; max-width: 100%; }
+    .body-cols { column-gap: 18px; }
+    h2 { break-after: avoid; }
+    blockquote { break-inside: avoid; }
+    table { break-inside: avoid; }
+  }
+
+  @media (max-width: 640px) {
+    .body-cols { column-count: 1; }
+    .page { padding: 12mm 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- TITLE BLOCK -->
+<div class="title-block">
+  <div class="paper-title">IdeaFlow: Designing an AI-Scaffolded Ideation System through Diverge–Converge Support</div>
+  <div class="author-block">
+    <div class="names">Suhyun Kim · Hyoeun So</div>
+    <div class="affil">Yonsei University · CAS4127 Human–AI Interaction</div>
+  </div>
+</div>
+
+<!-- ABSTRACT -->
+<div class="abstract-wrap">
+  <div class="abstract-label">Abstract</div>
+  <div class="abstract-text">AI-based ideation tools have rapidly proliferated, but many remain chat-style assistants that generate ideas in response to user requests. This report presents the development process and user study results of <strong>IdeaFlow</strong>, an AI-scaffolded ideation system that combines <em>Diverge</em> and <em>Converge</em> modes with a <em>Challenger</em> intervention that questions assumptions and directions. The system combines a structured AI chat panel with a canvas where ideas are managed as connected nodes. We conducted comparative sessions with six university students, each using both the scaffolding condition and a free-form general-chat baseline, and analyzed logs, utterance coding, and post-study interviews together. The user study suggests that scaffolding may shift the focus of dialogue from solution generation to problem-space restructuring rather than uniformly increasing the number of ideas. At the same time, two opposing failure patterns were observed: <em>early convergence</em>, in which users became tied to a specific direction too soon, and <em>directional drift</em>, in which users followed the AI's question flow without enough critical judgment and lost their direction. Perceived agency also appeared as a temporally changing experience rather than a single evaluation of the whole session, and session summaries could blur authorship when they did not distinguish AI contributions from user contributions. Based on these observations, we present design recommendations for scaffolded AI ideation tools.</div>
+  <div class="keywords-line"><strong>Keywords:</strong> ideation, creativity support tools, AI scaffolding, diverge–converge, design fixation, human–AI collaboration, agency</div>
+</div>
+
+<!-- BODY (TWO COLUMNS) -->
+<div class="body-cols">
+  <h2 class="full-width">1. Introduction</h2>
+  <p>Ideation—the generative phase of creative problem solving—is one of the cognitively demanding activities performed by designers and knowledge workers. It requires users to keep a problem in mind while exploring a broad and ill-defined solution space, evaluating partial ideas, and resisting the tendency to fall back on familiar frames [<span class="cit">1</span>]. Recent advances in large language models (LLMs) have led to a rapid spread of AI tools that position themselves as ideation partners [<span class="cit">2, 3</span>].</p>
+  <p>However, chat-based interaction alone has difficulty addressing the structural challenges of ideation sessions. <em>Design fixation</em>, in which early examples anchor subsequent thinking and narrow the exploration space [<span class="cit">4</span>], <em>early convergence</em>, in which users settle on plausible solutions before sufficiently exploring the space, and questions of <em>authorship and agency</em>, in which it becomes unclear who drove the final output as AI contributions increase, pose design challenges that are different from simply generating more ideas.</p>
+  <p>To address these structural difficulties, we designed and implemented <strong>IdeaFlow</strong>, an AI-scaffolded ideation system. The system introduces three components that distinguish it from free-form AI chat: (1) a <em>Diverge mode</em> that applies SCAMPER [<span class="cit">12</span>] to keep the exploration space open; (2) a <em>Converge mode</em> that provides AI-assisted clustering, blind-spot detection, and structured summaries; and (3) a resistant intervention layer, the <em>Challenger</em>, that automatically presents hidden assumptions, conflicting perspectives, and reframings when the system detects fixation. The system combines an AI chat panel with a node canvas where ideas accumulate as connectable and editable nodes, providing structural memory across the session.</p>
+  <p>To examine whether the implemented system achieved its intended effects and what should be improved, we conducted a within-subject counterbalanced user study with six university students comparing the scaffolding condition with a free-form chat baseline. The evaluation focused on whether the system achieved the design goals described in Section 3.1 through the three components above. The specific evaluation goals are presented in Section 4.</p>
+  <p>Our analysis identifies two design tensions. First, structured scaffolding can trap users in a narrow direction, but it can also make users too readily follow the AI's question flow and lose their sense of direction. Second, agency appeared not as a stable attribute evaluated once after the session, but as an experience that varied with the phase of the session and with how system outputs were presented.</p>
+  <h2 class="full-width">2. Background and Design Rationale</h2>
+  <h3>2.1 AI-Assisted Ideation</h3>
+  <p>Creativity support tools (CSTs) have a long history in HCI, ranging from mind-mapping software to structured brainstorming platforms [<span class="cit">5</span>]. The integration of LLMs has dramatically expanded what CSTs can provide. Heyman et al. [<span class="cit">2</span>] showed that structured prompts and specialized UI in the Supermind Ideator system could lead to more innovative idea outputs than ChatGPT or solo work. AIdeation [<span class="cit">3</span>] proposed a system that supports brainstorming, reference image exploration, and recombination for concept designers' early ideation, and reported improvements in creativity, efficiency, and satisfaction in a study with professional designers. These results show that the <em>interaction structure</em> itself, not only the capability of an LLM, can affect ideation experiences and outputs, and they motivate the scaffolding approach in this project.</p>
+  <h3>2.2 The Diverge–Converge Model</h3>
+  <p>Rooted in Wallas's stage theory of creative cognition [<span class="cit">6</span>] and research on divergent thinking [<span class="cit">7</span>], and operationalized in design thinking practice [<span class="cit">8, 9</span>], the diverge–converge model treats ideation as two qualitatively different phases: a generative phase that maximizes the breadth and diversity of exploratory concepts, and a convergent phase that organizes, evaluates, and selects among them. Research on design fixation [<span class="cit">4</span>] and the tension between consolidation and flexibility in collaborative information seeking [<span class="cit">10</span>] shows that balancing exploration and organization is an important design concern.</p>
+  <h3>2.3 Design Fixation and SCAMPER</h3>
+  <p>Design fixation refers to the tendency of designers to anchor on an initial solution concept and explore variations of it rather than substantially new directions [<span class="cit">4, 11</span>]. SCAMPER [<span class="cit">12</span>]—an acronym for seven creative transformations: Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, and Reverse—has been used as an educational intervention that provides an explicit cognitive vocabulary for breaking fixation. We implement SCAMPER as an AI reframing move within Diverge mode.</p>
+  <h3>2.4 AI as Provocateur and Challenger</h3>
+  <p>Recent discussions represented by the CHI 2025 Tools for Thought Workshop [<span class="cit">13</span>] propose positioning AI not as a helper but as a <em>provocateur</em> or <em>antagonist</em>: a partner that induces productive cognitive discomfort. This framing responds to the known risk of overreliance on generative AI [<span class="cit">14</span>]. The Challenger component in this project implements this provocateur role as a first-class system feature triggered automatically, rather than only on user request.</p>
+  <h3>2.5 Agency in Human–AI Collaboration</h3>
+  <p>In human–AI creative sessions, the question of who drives and evaluates the output has been treated as an important dimension in evaluating co-creative experiences [<span class="cit">15</span>]. Because generative AI can quickly propose outputs, it becomes important to design interactions so that users can recognize where they exercised their own judgment and contribution. This project focuses less on a single post-session satisfaction or preference score and more on how the sense of agency shifts within the session.</p>
+  <h2 class="full-width">3. System Design</h2>
+  <h3>3.1 Design Goals</h3>
+  <p>The design of IdeaFlow focuses less on listing features and more on how the system addresses specific difficulties observed in ideation. We implemented the system around three design goals. First, keep the exploration space broad so that users do not fixate on early solutions. Second, externalize ideas not as a simple list but as structural memory that retains questions, assumptions, and constraints together. Third, design the form of AI intervention around questions, options, and reframing so that AI acts as scaffolding that challenges and supports user judgment rather than as a tool that generates ideas on the user's behalf. The interface and mode structure below are the concrete mechanisms for implementing these goals.</p>
+  <h3>3.2 Interface</h3>
+  <p>IdeaFlow is a browser-based web application with a split-panel interface. The left third of the screen is an AI <strong>chat panel</strong> where the user interacts with the LLM, and the right two-thirds is an ideation <strong>canvas</strong>: a node-based visual workspace where substantive ideas, questions, assumptions, and directions are represented as labeled nodes. Node types are <em>Idea</em>, <em>Question</em>, <em>Assumption</em>, <em>Constraint</em>, and <em>Cluster</em>. As the conversation progresses, the AI automatically suggests nodes to add to the canvas, and users can accept, reject, or edit them. Nodes persist throughout the session and can be expanded through connections, clustering, and sub-conversations. This structure was designed from a scaffolding perspective [<span class="cit">16</span>], helping users extend the thinking activity they can currently perform by one step. The canvas functions as <em>structural memory</em>. At the end of each session, the system automatically generates a structured summary consisting of the session title, flow, key nodes, unresolved questions, and next steps.</p>
+  <figure class="figure figure-wide">
+    <img src="interface.png" alt="IdeaFlow interface">
+    <figcaption>Figure 1. IdeaFlow interface: the AI chat panel on the left (diverge/converge mode badges, auto-intervention indicators, and message input) and the node canvas on the right (connectable idea nodes and minimap).</figcaption>
+  </figure>
+  <h3>3.3 AI Intervention Modes</h3>
+  <p>AI intervention consists of Diverge and Converge modes, plus a Challenger layer that operates across both modes.</p>
+  <p><strong>Diverge mode.</strong> In this mode, the AI is instructed to maximize exploration breadth. For each user contribution, it responds with reframings and questions that open hidden assumptions, alternative users, analogies, and unexplored directions. In addition, when a <strong>SCAMPER</strong> intervention is automatically triggered, the system selects the most contextually appropriate lens among the seven lenses (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) and applies it to the most recent one or two nodes. All suggestions are framed as questions or reframings rather than direct solutions, preserving the user's evaluative role.</p>
+  <p><strong>Converge mode.</strong> In this mode, the AI shifts from expansion to organization. <strong>Clustering</strong> groups accumulated canvas nodes into semantic clusters, labels each cluster, and presents an overview that the user can relabel or rearrange. Meanwhile, <strong>Blind Spot Check</strong> identifies underexplored perspectives such as non-mainstream users, failure states, constraints, and dependencies, and prompts renewed divergence; it is triggered in Diverge mode. Diverge–Converge mode switching is not forced but mediated through reflective prompts. When the auto-intervention judge evaluates the canvas and recent dialogue and determines that the current phase has progressed sufficiently, the system asks an open question that lets the user assess their own state, such as "Do the directions explored so far feel sufficiently diverse?" The user decides whether to switch.</p>
+  <p><strong>Challenger.</strong> This is a third intervention layer that operates across both modes. Unlike Diverge and Converge moves, the Challenger is triggered <em>proactively</em> without user request. When the auto-intervention judge determines that the canvas is fixated on one dominant assumption or a single direction, under conditions such as at least five nodes and two user messages, it proposes a Challenger intervention. Its purpose is not support but intentional disturbance: to reveal hidden assumptions, present conflicting stakeholder perspectives, or reframe the problem in a substantially different way. All Challenger interventions take the form of questions rather than direct suggestions, and bias-prevention instructions embedded in the system prompt prevent the AI from steering users toward a particular direction.</p>
+  <h3>3.4 System Operation and Implementation</h3>
+  <p>For each turn, the system uses the user input, current mode, canvas state, and conversation history together. In the scaffolding condition, AI response generation and auto-intervention judgment are separated. The response generation module creates the chat reply and candidate nodes to add to the canvas, while the auto-intervention judge determines whether one of SCAMPER, Blind Spot Check, Challenger, Clustering, or a mode-switch suggestion is needed based on the recent dialogue and canvas state. A proposed intervention is shown to the user only if it passes gates for the current mode, minimum interaction amount, and cooldown. Users can accept, edit, or reject node candidates and interventions, and the result is reflected back into the canvas and the next dialogue context.</p>
+  <figure class="figure figure-wide">
+    <img src="diagrams/02_message_pipeline.svg" alt="IdeaFlow scaffolding pipeline">
+    <figcaption>Figure 2. IdeaFlow scaffolding pipeline. For each turn, the system uses user input, current mode, canvas state, and dialogue history together to generate AI responses and candidate nodes. A separate auto-intervention judge proposes interventions when needed, but they are displayed only after passing mode, interaction-count, and cooldown gates. Users can accept, edit, or reject nodes and interventions, and all interactions are stored as session logs.</figcaption>
+  </figure>
+  <p>In the baseline condition, the auto-intervention judge, mode-switch suggestions, and AI-driven node suggestions were disabled, leaving only free-form AI chat. The implementation consists of a React client and a FastAPI server, and runtime LLM calls use the OpenAI GPT API. Chat turns, node candidate acceptance and rejection, mode switches, and auto-intervention events were stored as session logs and used in the user study analysis.</p>
+  <h2 class="full-width">4. User Study</h2>
+  <p>This user study focused on whether the system achieved the three design goals described in Section 3.1 in actual use. It was organized around the following three evaluation goals:</p>
+  <p><strong>Evaluation Goal 1 (Exploration breadth and depth / Design Goal 1).</strong> To examine whether the goal of keeping the exploration space broad worked, we investigate how scaffolding changes perceived ideation diversity and depth compared with free-form AI chat.</p>
+  <p><strong>Evaluation Goal 2 (Agency / Design Goals 2 and 3).</strong> To examine whether the goal of supporting user judgment rather than generating ideas on the user's behalf worked, we investigate how scaffolding affects users' perceived agency over the output.</p>
+  <p><strong>Evaluation Goal 3 (Intervention patterns / Design Goal 3).</strong> To examine whether interventions designed as questions, options, and reframings worked as intended, we investigate which AI intervention patterns were experienced as effective or counterproductive.</p>
+  <h3>4.1 Participants</h3>
+  <p>Six university students aged 19–25 were recruited through convenience sampling within a single university. All participants had experience using AI tools, with ChatGPT and Gemini mentioned most frequently. No participant had used a structured ideation system similar to the system in this project. Participants received written study information before giving consent and were informed that they could withdraw at any time.</p>
+  <h3>4.2 Study Design</h3>
+  <p>We used a <strong>within-subject counterbalanced design</strong> in which each participant experienced both the scaffolding condition (SC) and the free-form chat baseline condition (BL).</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table 1. Counterbalanced study design.</div>
+    <table>
+      <thead><tr><th>Group</th><th>Participants (n=3 each)</th><th>Session 1</th><th>Session 2</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>P1, P2, P3</td><td>SC / Team project conflict</td><td>BL / Smartphone use before sleep</td></tr>
+        <tr><td>B</td><td>P4, P5, P6</td><td>BL / Team project conflict</td><td>SC / Smartphone use before sleep</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All sessions were conducted under the same experimental environment and procedure. In the baseline condition, scaffolding features such as Diverge/Converge modes, Challenger, and AI-driven node suggestions were disabled.</p>
+  <h3>4.3 Materials and Procedure</h3>
+  <p><strong>Ideation tasks.</strong> We presented two open-ended problem situations and asked participants to <em>conceptualize a service</em> that addresses each problem, rather than simply list solutions:</p>
+  <p><em>Topic A — Team project conflict:</em> "University students often experience stress in team projects due to uneven role distribution, scheduling difficulties, and free-riding. Let us conceptualize a service that addresses this problem."</p>
+  <p><em>Topic B — Smartphone use before sleep:</em> "University students often use smartphones excessively before going to bed, which lowers sleep quality. Let us conceptualize a service that addresses this problem."</p>
+  <p><strong>Procedure.</strong> Each session followed a standardized protocol: (1) pre-study briefing [<span class="cit">17</span>] (3–5 minutes); (2) pre-survey; (3) Session 1 ideation; (4) brief post-survey for Session 1; (5) break; (6) Session 2 ideation; (7) brief post-survey for Session 2; and (8) semi-structured post-study interview. Sessions were screen-recorded, and post-study interviews were audio-recorded.</p>
+  <h3>4.4 Data Collection and Analysis</h3>
+  <p>Data sources included session logs, audio transcripts, post-survey responses, and semi-structured interview transcripts. Given the small sample size (N = 6) and the qualitative nature of the evaluation, the analysis focused on usage patterns and design improvements rather than statistical inference. We repeatedly reviewed interview transcripts and session logs and organized recurring experience patterns and exceptions according to the three evaluation goals.</p>
+  <p>To complement the qualitative analysis, we also conducted a quantitative pattern analysis by classifying available dialogue turns with an utterance coding scheme. User utterances were divided into three top-level categories—<em>request/acceptance</em>, <em>generative</em>, and <em>critical/reflective</em>—and detailed codes such as U-ID (idea proposal), U-AS (assumption statement), and U-EQ (exploratory question). AI utterances were coded as AI-SOL (solution proposal), AI-ANS (answer/explanation), AI-PRB (exploration prompt), AI-CHG (assumption challenge/reframing), and related codes. AI utterance coding was used not as a separate evaluation to prove effects, but as a supplementary analysis to confirm what kind of AI response structure participants actually interacted with in each condition. Each turn also recorded whether it was a direct answer to an option (<code>is<em>option</em>answer</code>), the immediately preceding AI move, and whether an auto action occurred. A total of 219 turns were coded: 104 user turns and 115 AI turns. Because the sample is small, we interpreted the data through recurring dialogue structures, within-participant changes, and responses immediately after interventions rather than through tests of statistical significance.</p>
+  <h2 class="full-width">5. Results</h2>
+  <h3>5.1 Quantitative Patterns from Utterance Coding</h3>
+  <p>Before presenting qualitative findings, we report structural patterns repeatedly observed in the quantitative coding of dialogue turns across the two conditions. There are two main conclusions. First, as intended, the scaffolding condition produced a response structure centered more on questions and reframing than on solution proposals. Second, in this condition, users shifted toward restructuring the problem space through assumption statements and exploratory questions rather than directly proposing more ideas.</p>
+  <p><strong>AI utterance coding confirms the difference in response structure between the two conditions.</strong> The scaffolding condition was designed to guide user thinking through questions, options, assumption challenges, and reframing rather than directly proposing solutions. The AI utterance coding below provides contextual information about what response structure participants actually interacted with in the two conditions. At the category level, the AI in the baseline condition was dominated by <em>directive/answer-type</em> moves (86.5%), while this dropped to 23.8% in the scaffolding condition. <em>Divergent/challenging</em> moves increased from 9.6% to 71.4%, while <em>organizing/convergent</em> moves remained low in both conditions (3.8% and 4.8%).</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table 2. AI utterance structure by condition.</div>
+    <table>
+      <thead><tr><th>AI code</th><th>Meaning</th><th>Baseline</th><th>Scaffolding</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>AI-SOL</td><td>Solution proposal</td><td>57.7%</td><td>12.7%</td><td>−45.0%p</td></tr>
+        <tr><td>AI-ANS</td><td>Answer/explanation</td><td>28.8%</td><td>11.1%</td><td>−17.7%p</td></tr>
+        <tr><td>AI-PRB</td><td>Exploration prompt</td><td>0.0%</td><td>19.0%</td><td>+19.0%p</td></tr>
+        <tr><td>AI-CHG</td><td>Assumption challenge/reframing</td><td>9.6%</td><td>52.4%</td><td>+42.8%p</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A notable point is that questions were also frequent in the baseline condition. Based on the final move of each AI turn, 34 of 52 baseline turns ended with AI-PRB. The condition difference is clearer not in whether questions appeared, but in what the AI did before asking them. The baseline condition tended to provide solutions or explanations first and attach a follow-up question at the end, whereas the scaffolding condition made questions, options, and assumption challenges the substance of the response. Similarly, AI-CHG was not exclusive to scaffolding; the difference lay in frequency and systematicity (primary-code baseline 9.6% vs. scaffolding 52.4%). Table 2 therefore serves as a condition check for interpreting later user responses.</p>
+  <p><strong>Top-level categories stay similar, while detailed codes are redistributed.</strong> Within this difference in response structure, top-level category proportions of user utterances differed little across conditions (request/acceptance 44.2% → 44.2%, generative 30.8% → 28.8%, critical/reflective 25.0% → 26.9%). At the detailed-code level, however, the character of the dialogue clearly changed.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table 3. User utterance detailed-code proportions by condition.</div>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Baseline</th><th>Scaffolding</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>U-ID</td><td>Idea proposal</td><td>13.5%</td><td>1.9%</td><td>−11.6%p</td></tr>
+        <tr><td>U-AS</td><td>Assumption statement</td><td>1.9%</td><td>13.5%</td><td>+11.6%p</td></tr>
+        <tr><td>U-EQ</td><td>Exploratory question</td><td>0.0%</td><td>11.5%</td><td>+11.5%p</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Within-participant changes support the same conclusion. In the top-level categories, all three categories split evenly with three increases and three decreases. At the detailed-code level, however, the direction was consistent: U-AS increased for three participants and decreased for none (mean +8.0%p), U-EQ increased for two and decreased for none (mean +8.3%p), and U-ID increased for one and decreased for three (mean −10.7%p). This pattern shows that in the scaffolding condition, user utterances shifted toward assumption statements and exploratory questions rather than toward more direct idea proposals.</p>
+  <p><strong>Individual differences strongly mask condition effects.</strong> Effects that canceled out in the overall average diverged when viewed as within-subject changes (Table 4). P3 showed the largest shift: request/acceptance decreased from 62.5% to 10.0%, while generative utterances increased from 12.5% to 50.0%. P4 also shifted direct idea proposals into assumption statements and exploratory questions. In contrast, P1 was a meta-oriented user whose baseline condition already had 55.6% critical/reflective utterances, so the condition difference was small. Request/acceptance especially increased for P2, P5, and P6 but decreased for P1 and P3, canceling out in the overall average. In this distribution, it is difficult to explain the condition effect through averages alone; within-participant changes and post-intervention responses must be considered together. Participant-level detailed-code changes are included in Appendix A.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table 4. Participant-level utterance category proportions (baseline → scaffolding, %).</div>
+    <table>
+      <thead><tr><th>Participant</th><th>Request/acceptance</th><th>Generative</th><th>Critical/reflective</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>33.3 → 25.0</td><td>11.1 → 25.0</td><td>55.6 → 50.0</td></tr>
+        <tr><td>P2</td><td>33.3 → 100.0</td><td>33.3 → 0.0</td><td>33.3 → 0.0</td></tr>
+        <tr><td>P3</td><td>62.5 → 10.0</td><td>12.5 → 50.0</td><td>25.0 → 40.0</td></tr>
+        <tr><td>P4</td><td>31.2 → 33.3</td><td>50.0 → 40.0</td><td>18.8 → 26.7</td></tr>
+        <tr><td>P5</td><td>36.4 → 71.4</td><td>45.5 → 14.3</td><td>18.2 → 14.3</td></tr>
+        <tr><td>P6</td><td>100.0 → 75.0</td><td>0.0 → 12.5</td><td>0.0 → 12.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Direct option answers, local responses immediately after interventions, and the convergence of quantitative and qualitative patterns for P2 and P5 are discussed with the qualitative findings in Sections 5.3–5.4, which address Evaluation Goals 3 and 2.</p>
+  <h3>5.2 Perceived Ideation Diversity: Possible Effects of Order and Topic</h3>
+  <p>Participants showed different response patterns between the two groups when asked which condition produced more diverse ideas. All three participants in Group A, who experienced scaffolding first, said that the baseline general chat condition produced more diverse ideas. In Group B, by contrast, P5 and P6 evaluated the scaffolding condition as more diverse. The exception in Group B, P4, preferred general chat in terms of breadth but clearly articulated a complementary relationship between the two conditions:</p>
+  <blockquote>"The session that produced more ideas was general chat, and the second session went deeper. It would be good if the two were combined somewhere in the middle."<span class="src">— P4 (Group B)</span></blockquote>
+  <p>This difference may mix the effects of exposure order and topic. Because condition and topic were crossed together, this user study cannot separate the two effects. Still, as P4's statement suggests, some participants associated general chat with the <em>breadth</em> of ideas and scaffolding with the <em>depth</em> of thinking.</p>
+  <p>Another reason the difference in perceived diversity cannot be attributed only to condition is the user's prompting strategy. In the baseline chat session, P1 gave a meta-instruction to "suggest again using unexpected references and combinations, not simple one-to-one matching," and evaluated that session as more diverse. In utterance coding, P1's meta/process instruction (U-MP) appeared as 33.3% in the baseline condition and 0% in the scaffolding condition. Thus, the baseline's high diversity evaluation reflected not only the condition, but also an active prompting strategy that induced divergence.</p>
+  <p>Across both groups, all participants preferred the baseline condition for <em>ease of use</em>:</p>
+  <blockquote>"Because I had to think with diverge and converge separated like pamphlets, it felt a bit different from how I usually use AI, so it was awkward and hard to use."<span class="src">— P1 (Group A)</span></blockquote>
+  <p>Post-survey responses also support this ambivalent evaluation. The system condition was similar to the baseline in perceived AI helpfulness (4.17 vs. 4.00), but lower in overall satisfaction (4.00 vs. 4.33), diverse exploration (3.67 vs. 4.00), and willingness to reuse (3.67 vs. 4.33). In other words, even if scaffolding provided functional help, its structure did not immediately translate into a more diverse or satisfying experience. Items about exploration control and fixation are discussed in Section 5.3, and agency-related items in Section 5.4.</p>
+  <h3>5.3 AI Intervention Patterns: Local Effects and Two Failure Types</h3>
+  <p>Evaluation Goal 3 examines which intervention patterns were experienced as effective or counterproductive. In this user study, both directions were observed. First, there were signs that scaffolding's structural interventions worked <em>locally</em>. At the same time, two ways in which the structure failed appeared: <em>early convergence</em> and <em>directional drift</em>.</p>
+  <p><strong>Auto-intervention logs support the interpretation of intervention patterns.</strong> Because we did not conduct a separate pre-check under an independent evaluation condition, the auto-intervention analysis is a supplementary post hoc reading of the six scaffolding-session logs recorded during the user study. Across the six sessions, auto interventions were triggered 11 times in total: SCAMPER 5, Challenger 3, Blind Spot Check 2, and Clustering 1. In post hoc labeling, 8 of the 11 triggers were appropriate, and 10 responses were contextually appropriate. Problems appeared more often in timing than in whether the intervention should exist at all.</p>
+  <p>These logs should be read in the context of the short user study sessions. IdeaFlow was originally designed for longer ideation processes and includes multiple auto-intervention functions, but the study sessions were compressed to roughly 10–20 minutes. During testing, auto-intervention conditions and cooldowns were set relatively tightly so participants could experience the key features. As a result, SCAMPER fired very early in some sessions, such as P5's seventh turn and another session's ninth turn, introducing reframing before the canvas and problem understanding had sufficiently accumulated. This may partially explain the early convergence experiences described below. Conversely, even under these compressed conditions, Challenger fired in only three of the six sessions (P3, P4, and P5), once per session and in the latter half. This observation explains the interview result that Challenger experience was limited (Section 5.5).</p>
+  <p><strong>The scaffolding effect is clearer in local responses immediately after interventions.</strong> Effects that canceled out in whole-session averages pushed users toward problem definition, assumption statements, and exploratory questions immediately after specific interventions. In the scaffolding condition, 6 of 8 user responses immediately after AI-CHG were generative (4) or critical/reflective (2), and the same was true for 6 of 9 responses immediately after auto actions. After SCAMPER specifically, 3 of 4 responses were generative.</p>
+  <p><strong>Option-based scaffolding can produce structured responses rather than passive reactions.</strong> Direct option answers roughly doubled under scaffolding (baseline 11.5% → scaffolding 23.1%). However, among 12 scaffolding responses that answered options, 9 were not simple requests but generative (6) or critical/reflective (3). Thus, option answers did not simply mean shallow menu selection. When users accepted a frame proposed by AI, they sometimes explained their reasons or added their own judgment within that frame. Because this is only a supplementary pattern observed in a small sample, we use it as supporting evidence for qualitative interpretation rather than presenting it as a separate table.</p>
+  <p>Despite these local effects, two ways in which structured AI guidance failed were observed together.</p>
+  <p><strong>Early convergence</strong> was observed in P2 and P1, both in Group A. In both cases, the system's persistent question pattern created an anchoring effect. The following quotes are from P2.</p>
+  <blockquote>"I wanted to get out of that direction, but I felt kept trapped by the system."<span class="src">— P2 (Group A)</span></blockquote>
+  <blockquote>"It felt too much like it had already set a direction and was trying to pull me along."<span class="src">— P2 (Group A)</span></blockquote>
+  <p><strong>Directional drift</strong> was observed only in P5 (Group B), and it had a different character from early convergence. This was not a case in which the user strongly felt constrained; rather, the user reported losing the original direction by following the AI's sequence of questions without sufficiently evaluating it. Because this is a single case, generalization requires caution, but the quantitative pattern points in the same direction.</p>
+  <blockquote>"Because I followed the questions without thinking about why they were being asked, it felt like I was going off track. I overtrusted the AI's questions, and when I came to my senses, the direction had shifted, so I had to correct it again."<span class="src">— P5 (Group B)</span></blockquote>
+  <p>The two patterns have different experiential characteristics. Early convergence appeared as an immediate experience of constraint and frustration, while directional drift appeared as a delayed realization, after the session had progressed, that the direction had gone off track.</p>
+  <p><strong>The two failure types converge with quantitative patterns as well.</strong> In scaffolding, P2's request/acceptance utterances jumped from 33.3% to 100.0%, converging around information requests (U-IR +75.0%p), which matches the reported experience of <em>early convergence</em>. P5's request/acceptance utterances also increased from 36.4% to 71.4% while generative utterances decreased from 45.5% to 14.3% (U-IR +33.8%p, U-ID −18.2%p), aligning with the report of <em>directional drift</em>.</p>
+  <p>Participant background also helps interpret this difference. P2 and P5, for whom scaffolding's side effects appeared most strongly, reported in the pre-survey that they "do not often" do ideation and do it "about twice a semester," respectively (Appendix B). Users with less planning or ideation experience may be more vulnerable to evaluating or interrupting the AI's question flow. However, because P1, who had experience, also reported early convergence, lack of experience alone cannot explain the two failure types.</p>
+  <p>The post-survey showed signals in the same direction even in the average across six participants. The system condition was higher than the baseline for "It was difficult to get away from a specific idea or direction in the middle" (3.33 vs. 2.33), which aligns with <em>early convergence</em>. In addition, "I had difficulty leading the conversation in the direction I wanted" (3.33 vs. 2.00) and the decrease in "I felt that I was deciding which direction to explore" (3.17 vs. 3.83) indicate weakened perceived control in the system condition, which connects to <em>directional drift</em>. However, averages easily mask individual differences. Cases such as P2 and P5, where request/acceptance utterances increased sharply, become much clearer when participant-level interviews and utterance coding are read together.</p>
+  <h3>5.4 Agency as a Temporally Structured Experience</h3>
+  <p>When asked whether the output of the scaffolding session felt like something they created or something the AI created, no participant gave a stable and simple answer. Participants consistently distinguished <em>phases</em> within a session that had different agency profiles. P5's description was the most explicit:</p>
+  <blockquote>"In the first half, I followed what the AI suggested, and in the second half, I felt like I conceptualized the service based on that brainstorming."<span class="src">— P5 (Group B)</span></blockquote>
+  <p>This temporal structure also connects to utterance coding. P5's sharp increase in request/acceptance and decrease in generative utterances (Section 5.3) suggests that the first half, in which the user "followed the AI," may have pulled the utterance composition of the whole session toward information requests. In this case, agency did not remain constant throughout the session but was formed through temporal alternation between AI-led and user-led phases.</p>
+  <p>Post-survey responses indirectly support this interpretation. "The AI led the ideation and I felt like I was following" was identical across the two conditions (2.50 vs. 2.50), while "The ideas felt like something I created" was slightly higher in the system condition (3.33 vs. 3.17). Thus, agency barely differed as a single average between conditions, consistent with this section's interpretation that agency is a phase-dependent experience that is hard to capture with a single post-session scale.</p>
+  <p>P6 also mentioned a similar temporal structure, but attributed the sense of agency to prior domain knowledge:</p>
+  <blockquote>"I had done a project related to this before, so I did try to lead it in that direction, but I am not sure what it would be like in other cases."<span class="src">— P6 (Group B)</span></blockquote>
+  <p>A particularly notable finding concerns the <strong>session summary</strong>. P5 pointed out that a structured summary can blur authorship: because the summary presents all results together without attribution, AI contributions and user contributions are not distinguished.</p>
+  <blockquote>"Because it is not clear which parts the AI did and which parts I did, it feels that way. It would be better if they were distinguished."<span class="src">— P5 (Group B)</span></blockquote>
+  <h3>5.5 The Challenger: Limited Behavioral Data and Conceptual Acceptability</h3>
+  <p>Although Challenger is one of the three components, it was not sufficiently verified in this user study. In the session logs, Challenger auto interventions were recorded once each in the scaffolding sessions of P3, P4, and P5. However, in the post-study interviews, P5 was the main participant who explicitly recognized it and described it as a concrete experience. The findings below are closer to an <em>acceptability interview</em> based on limited logs and concept explanation than to sufficient behavioral evidence of Challenger's <em>actual effect</em>. P5 responded positively to the Challenger that appeared near the end of the session:</p>
+  <blockquote>"If it had appeared earlier, it would have helped divergence, and it would have been good if it had appeared once more in the middle."<span class="src">— P5 (Group B)</span></blockquote>
+  <p>When the purpose of Challenger was explained, all participants responded positively to the concept. P3 clearly expressed an agency-preserving attitude:</p>
+  <blockquote>"If it challenges me, choosing what to use is up to the individual's ability, so I can pick and use it if needed."<span class="src">— P3 (Group A)</span></blockquote>
+  <p>The post-survey also reveals this gap between concept and experience. "I felt Challenger interventions disrupted the ideation flow" was low at 1.83 out of 5, indicating little experienced disruption, while "Functions such as SCAMPER and Challenger helped me think of new directions" was high at 4.00. At the same time, "The AI's intervention style was predictable to some extent" was only 2.83, suggesting that actual operational experience was not sufficiently visible compared with conceptual expectations for the feature.</p>
+  <h3>5.6 Other Interaction and Usability Observations</h3>
+  <p>Although these observations do not directly answer the three evaluation goals, they are necessary for redesign. The following items lead into the design recommendations in Section 6.5 (Table 5).</p>
+  <p><strong>Too many questions.</strong> P4 reported cognitive burden because the AI often asked two or three questions in a single turn:</p>
+  <blockquote>"It was burdensome because two questions came out and they were long. It would be better if questions came one at a time, or ended briefly within one or two sentences."<span class="src">— P4 (Group B)</span></blockquote>
+  <p><strong>Lack of Korean interface consistency.</strong> P3 explicitly pointed out that node type labels such as <code>Idea</code>, <code>Question</code>, <code>Assumption</code>, and <code>Constraint</code> were displayed in English even though the rest of the interface was in Korean.</p>
+  <p><strong>Mode-switching friction.</strong> Across the two groups, four participants reported confusion about when to switch between Diverge and Converge modes. This was not simply a usability issue, but a question of how the scaffolding structure aligns with the user's exploration rhythm. P1 felt that having to consciously think in separate Diverge/Converge modes differed from their usual way of using AI. P3 continued using Diverge mode when they should have moved to convergence and experienced the AI intervention as disruptive. P4 explained that as the conversation continued, it became difficult to remember mode switching and suggested that the AI should proactively suggest switching modes:</p>
+  <blockquote>"Because I kept chatting like endlessly scrolling through shorts, I did not naturally think of moving on. It would be better if the AI suggested or handled the switch on its own."<span class="src">— P4 (Group B)</span></blockquote>
+  <p>Conversely, P6 actually recognized the difference between divergent and convergent questions and reported receiving help from convergent questions. The issue was less the distinction between modes itself and more the lack of signals and prompts that help users know when to switch. In the post-survey, "The transition from divergence to convergence felt natural" was only 3.67 out of 5 in the system condition, and the evaluation of "The timing of AI interventions was appropriate" was lower than the baseline (3.33 vs. 3.83). This shows that timing and guidance of transitions mattered more than the mere existence of a transition feature.</p>
+  <p><strong>Canvas UX and structural memory.</strong> The canvas was evaluated more meaningfully from the perspective of whether users could review and re-engage with the ideation flow in a way different from linear chat, rather than in terms of the number of output nodes or node-type diversity. Group B participants, who experienced the GPT-style baseline first, mentioned as a strength that the canvas left the dialogue flow visible at a glance:</p>
+  <blockquote>"GPT is only in paragraphs, and if I want to look back at what was said before, I have to scroll up, which is inconvenient. But here I can see the flow."<span class="src">— P5 (Group B)</span></blockquote>
+  <blockquote>"When I used other AI, it was inconvenient because I had to record myself what ideas came out in what flow. It was good that this process was omitted and could happen automatically."<span class="src">— P6 (Group B)</span></blockquote>
+  <p>At the same time, the canvas was evaluated as practically unfinished. Concrete issues mentioned by three or more participants included node spacing and alignment, lack of autosave, lack of a function to disconnect linked nodes, shrinking text size as nodes increased, and the chat panel being too narrow compared with the canvas.</p>
+  <h2 class="full-width">6. Discussion</h2>
+  <h3>6.1 The Dual Pathology of Scaffolded Ideation</h3>
+  <p>The central observation of this user study is that structured AI guidance can fail in two different ways: early convergence and directional drift. Early convergence occurs when scaffolding ties the user to a particular direction, while directional drift occurs when the user follows the AI's question flow without sufficiently checking it and loses direction. Although the study sample is small, the two patterns are important because they require different design prescriptions.</p>
+  <p>Directional drift is not caused by AI being too restrictive. Rather, it can occur when AI continuously provides coherent next questions. Users can naturally follow those questions without stepping back to evaluate whether the current direction is appropriate.</p>
+  <p>The compressed evaluation condition of this user study also affected the two failure patterns. IdeaFlow was originally designed for longer ideation processes, but in the user study, auto-intervention conditions and cooldowns were set tightly so that participants could experience key features within 10–20 minutes. This setting helped increase feature exposure, but some interventions may have appeared before sufficient problem understanding or canvas accumulation, reinforcing early convergence. Future design should address not only the types of interventions but also intervention density and timing according to session phase.</p>
+  <p>One design direction is to make the AI's <em>exploration-state tracking</em> visible and readable to the user. If users can see where they are in the conceptual space—what directions have been explored, how much time they have spent there, and what alternatives remain—they can exercise metacognitive judgment without the AI making that decision for them.</p>
+  <h3>6.2 Reconceptualizing Agency in AI-Assisted Ideation</h3>
+  <p>The user study results suggest that asking about "sense of agency" only as a single post-session judgment may be insufficient. Participants described a distinction between the first half of exploration led by AI and the second half of concept-building led by the user.</p>
+  <p>If the session summary presents all results without attribution, users may have difficulty distinguishing directions proposed by AI from directions they developed themselves. Therefore, visually distinguishing AI contributions from user contributions in the session summary can be more than a record-keeping function; it can be a design element that supports users' judgment of agency.</p>
+  <h3>6.3 Canvas as Structural Memory, Not a Drawing Tool</h3>
+  <p>The value of the canvas can be summarized by three functions that are difficult in linear chat: (1) <em>trajectory visibility</em>, seeing the flow of conversation at a glance; (2) <em>nonlinear re-engagement</em>, returning to an earlier node and branching from it; and (3) <em>automatic externalization</em>, where the system handles the work of recording ideas.</p>
+  <p>These three functions suggest that the canvas is most valuable not as a visual representation tool but as a <em>structural memory layer</em> that reduces the cognitive burden of tracking ideation history. Priority should be placed on making canvas content <em>accessible and navigable</em> rather than on visual expressiveness.</p>
+  <h3>6.4 Design Considerations from a Human–AI Interaction Perspective</h3>
+  <p>IdeaFlow was designed from the beginning with several principles of human–AI interaction in mind. First is <strong>mixed initiative</strong>. By limiting all interventions to questions, options, and reframings rather than direct solution proposals, the system leaves final judgment and evaluation authority to the user. The utterance coding result that the scaffolding condition reduced AI solution proposals (AI-SOL 57.7% → 12.7%) and shifted toward exploration prompts and assumption challenges is an intended result of this principle. Second is <strong>overreliance mitigation</strong>. Rather than only responding to user requests, the system makes Challenger a first-class auto-triggered feature so that the system can challenge assumptions when users settle into one direction, responding to the risk of generative-AI overreliance [<span class="cit">14</span>]. Third is <strong>process externalization and support for re-engagement</strong>. The canvas and session summary were designed as devices that structure and preserve the ideation process so users can revisit or continue earlier flows.</p>
+  <p>However, the user study showed that these principles are double-edged. The same auto intervention broke fixation for some users but caused directional drift for others (Section 6.1), and unattributed summaries blurred authorship perception (Section 6.2). Thus, the key to human–AI interaction design is not simply whether interventions exist, but the <em>visibility of control</em> that lets users read their exploration state and selectively take up interventions.</p>
+  <h3>6.5 Design Recommendations</h3>
+  <p>Based on the discussion above, Table 5 summarizes the core design recommendations. The table includes only items directly connected to system direction, while implementation-level improvements are grouped below the table.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table 5. Core design recommendations.</div>
+    <table>
+      <thead><tr><th>Category</th><th>Design recommendation</th><th>Main evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Intervention timing</td><td>Adjust auto-intervention density and cooldowns by session phase</td><td>Early SCAMPER, early convergence</td></tr>
+        <tr><td>Exploration control</td><td>Visualize direction state and unexplored spaces</td><td>Directional drift, lower sense of control</td></tr>
+        <tr><td>Mode switching</td><td>Suggest Diverge–Converge transitions contextually</td><td>Mode-switching confusion, intervention timing ratings</td></tr>
+        <tr><td>Canvas</td><td>Improve canvas UX around reviewing flows and re-engagement</td><td>Positive canvas evaluations from P5/P6, usability issues</td></tr>
+        <tr><td>Authorship</td><td>Distinguish AI/user contributions in session summaries</td><td>P5 interview, agency issues</td></tr>
+        <tr><td>Challenger</td><td>Make it visible in the middle of sessions as well</td><td>Limited experience, conceptual acceptability</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Direction-state visualization</strong> responds most directly to the finding of the two failure types. Visual indicators such as "You have spent X turns in this cluster and Y areas remain unexplored" would provide raw material for users to make metacognitive judgments without the AI judging on their behalf.</p>
+  <p><strong>Contextual mode-switch guidance</strong> directly responds to the mode-switching friction in Section 5.6. When modes remain only as settings directly manipulated by users, they are easily forgotten or misused. When the system detects that the user has explored the same direction for some time or that the canvas has accumulated sufficiently, it can present transition options grounded in the current exploration state, such as "Should we broaden further now, or group and organize?" Such transitions should be provided as short signals that users can judge, rather than being forced automatically, to better preserve agency.</p>
+  <p><strong>AI/user attribution in summaries</strong> follows directly from the agency finding in Section 5.4. Summaries need to visually distinguish three contribution types: ideas proposed by the user, directions introduced by AI, and ideas that emerged jointly through AI reframing of user input.</p>
+  <p>Other implementation-level improvements include Korean localization of UI labels, presenting questions one at a time and more briefly, improving node alignment and spacing, adding autosave, allowing users to disconnect nodes, and adjusting the chat panel width.</p>
+  <h2 class="full-width">7. Limitations and Future Improvements</h2>
+  <p>The most important limitation is the small sample size (N = 6), which limits statistical inference. Group-level findings about perceived diversity are suggestive rather than conclusive, and additional user studies with more participants are needed. In addition, because both ideation topics were open-ended design problems, different patterns may appear with more technically constrained topics or topics less familiar to participants.</p>
+  <p>The single-session design makes it difficult to examine learning effects. A longitudinal study over several weeks would be needed to know whether users become more effective with the scaffolding system and whether the failure types decrease through practice. IdeaFlow also originally included multiple auto-intervention functions for longer ideation processes, but this user study compressed them into short sessions of roughly 10–20 minutes. The tight intervention conditions and cooldowns set so that participants could experience the functions may have caused some interventions to appear too early, while other functions such as Challenger were still not experienced sufficiently.</p>
+  <p>Challenger auto interventions were recorded once each in the scaffolding sessions of P3, P4, and P5, but cases in which participants explicitly recognized and evaluated them in detail were limited. Future improvements should ensure that Challenger fires reliably in every session and that users can clearly recognize it, followed by additional user studies varying its timing and intensity.</p>
+  <p>The auto-intervention log analysis also has limitations. The supplementary observations in Section 5.3 are based on a post hoc analysis of the same six session logs used in the user study, not on an independent pre-evaluation with a separate dataset before deployment, and therefore share the same sample limitations. During development, only informal iterative testing was conducted; no systematic pre-check was performed. In addition, the labeling of trigger appropriateness and response-context appropriateness for auto interventions was a small-sample post hoc judgment by the authors and has not yet reached independent agreement between multiple coders. Future work should use independent input sets for pre-checking and agreement-based labeling across multiple evaluators.</p>
+  <p>The cognitive mechanisms of the two failure types are also not yet sufficiently characterized. Eye tracking and more precise interaction-log analysis could provide stronger evidence. A redesigned system including direction-state visualization and contribution attribution in session summaries should be evaluated in a follow-up user study.</p>
+  <h2 class="full-width">8. Conclusion</h2>
+  <p>This report presented the development process and within-subject counterbalanced user study (N = 6) of IdeaFlow, an AI-scaffolded ideation system with Diverge–Converge modes and a Challenger intervention layer. Utterance coding showed that the scaffolding condition restructured the conversation around assumption statements and exploratory questions rather than increasing direct idea proposals. The key observation is that such structured AI guidance can fail in two different ways: <em>early convergence</em>, where scaffolding traps users in a premature direction, and <em>directional drift</em>, where the system's consistent participation leads users to follow the AI's questions.</p>
+  <p>We also showed that agency in AI-assisted ideation appeared as a temporally changing experience, and that session summaries can blur authorship perception when they do not distinguish AI and user contributions. These results suggest that scaffolded AI ideation tools should not simply provide more interventions, but should jointly design intervention timing, direction-state visualization, structural memory, and contribution attribution so that users can read their own exploration state and selectively take up interventions.</p>
+  <h2 class="full-width">Acknowledgements</h2>
+  <p>LLMs were used as supporting tools in the preparation of this report. Specifically, Claude (Anthropic) was used to organize system concepts and draft and revise the report. All content was reviewed and revised by the authors, who take final responsibility for the report. The runtime LLM used by IdeaFlow is OpenAI GPT (<code>gpt-4.2</code>), which is separate from the writing-assistance use described above.</p>
+  <h2 class="full-width">References</h2>
+  <ol class="ref-list full-width">
+  <li>Amabile, T.M. (1983). <em>The Social Psychology of Creativity.</em> Springer-Verlag.</li>
+  <li>Heyman, J.L., Rick, S.R., Giacomelli, G., Wen, H., Laubacher, R.J., Taubenslag, N., Knicker, M.S., Jeddi, Y., Ragupathy, P., Curhan, J., &amp; Malone, T.W. (2024). Supermind Ideator: How scaffolding human-AI collaboration can increase creativity. <em>Collective Intelligence,</em> 3(4). https://doi.org/10.1177/26339137241305117</li>
+  <li>Wang, W.-F., Lu, C.-T., Ponsa i Campanyà, N., Chen, B.-Y., &amp; Chen, M.Y. (2025). AIdeation: Designing a human-AI collaborative ideation system for concept designers. In <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems.</em> ACM. https://doi.org/10.1145/3706598.3714148</li>
+  <li>Jansson, D.G., &amp; Smith, S.M. (1991). Design fixation. <em>Design Studies,</em> 12(1), 3–11.</li>
+  <li>Shneiderman, B. (2007). Creativity support tools: Accelerating discovery and innovation. <em>Communications of the ACM,</em> 50(12), 20–32.</li>
+  <li>Wallas, G. (1926). <em>The Art of Thought.</em> Harcourt Brace.</li>
+  <li>Guilford, J.P. (1967). <em>The Nature of Human Intelligence.</em> McGraw-Hill.</li>
+  <li>Brown, T. (2008). Design thinking. <em>Harvard Business Review,</em> 86(6), 84–92.</li>
+  <li>Cross, N. (2011). <em>Design Thinking: Understanding How Designers Think and Work.</em> Berg Publishers.</li>
+  <li>Zhu, Q., &amp; Bhavnani, S.K. (2011). Balancing the tensions between consolidation and flexibility in collaborative information seeking. In <em>Proceedings of CSCW 2011.</em> ACM.</li>
+  <li>Ward, T.B. (1994). Structured imagination: The role of category structure in exemplar generation. <em>Cognitive Psychology,</em> 27(1), 1–40.</li>
+  <li>Eberle, R.F. (1971). <em>SCAMPER: Games for Imagination Development.</em> DOK Publishers.</li>
+  <li>Tankelevitch, L., Glassman, E.L., He, J., Kittur, A., Subramonyam, H., &amp; CHI 2025 Tools for Thought Workshop Organizers. (2025). Understanding, protecting and augmenting human cognition with generative AI: A synthesis of the CHI 2025 Tools for Thought Workshop. arXiv:2508.21036.</li>
+  <li>Buçinca, Z., Malaya, M.B., &amp; Gajos, K.Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. <em>Proceedings of the ACM on Human-Computer Interaction,</em> 5(CSCW1), Article 188.</li>
+  <li>Kantosalo, A., &amp; Riihiaho, S. (2019). Experience evaluations for human-computer co-creative processes: Planning and conducting an evaluation in practice. <em>Connection Science,</em> 31(1), 60–81.</li>
+  <li>Vygotsky, L.S. (1978). <em>Mind in Society: The Development of Higher Psychological Processes.</em> Harvard University Press.</li>
+  <li>Ericsson, K.A., &amp; Simon, H.A. (1993). <em>Protocol Analysis: Verbal Reports as Data</em> (rev. ed.). MIT Press.</li>
+  </ol>
+  <h2 class="full-width">Appendix A. Participant-Level Utterance Coding Details</h2>
+  <p>Table A1 summarizes changes in each participant's detailed user-utterance code proportions (scaffolding − baseline, %p). Blank cells indicate no change or that the code did not appear. This table decomposes the category table in Section 5.1 (Table 4) to the detailed-code level and shows that even within the same category, participants shifted toward different detailed actions. For example, P3 and P4 moved toward assumption statements and exploratory questions, while P2 and P5 converged around information requests.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table A1. Participant-level detailed user-utterance code changes (scaffolding − baseline, %p).</div>
+    <table>
+      <thead><tr><th>Participant</th><th>U-SR</th><th>U-IR</th><th>U-AC</th><th>U-PD</th><th>U-AS</th><th>U-ID</th><th>U-CT</th><th>U-PV</th><th>U-EQ</th><th>U-MP</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>−8.3</td><td></td><td></td><td></td><td>+1.4</td><td>+12.5</td><td>+15.3</td><td>+12.5</td><td></td><td>−33.3</td></tr>
+        <tr><td>P2</td><td>−8.3</td><td>+75.0</td><td></td><td></td><td></td><td>−33.3</td><td></td><td>−33.3</td><td></td><td></td></tr>
+        <tr><td>P3</td><td>−2.5</td><td>−37.5</td><td>−12.5</td><td>+17.5</td><td>+20.0</td><td></td><td>−2.5</td><td>−12.5</td><td>+30.0</td><td></td></tr>
+        <tr><td>P4</td><td>+7.9</td><td>−12.5</td><td>+6.7</td><td>−11.7</td><td>+26.7</td><td>−25.0</td><td>+0.5</td><td>−12.5</td><td>+20.0</td><td></td></tr>
+        <tr><td>P5</td><td>+1.3</td><td>+33.8</td><td></td><td>−13.0</td><td></td><td>−18.2</td><td>−3.9</td><td></td><td></td><td></td></tr>
+        <tr><td>P6</td><td>+35.0</td><td>−60.0</td><td></td><td>+12.5</td><td></td><td></td><td></td><td>+12.5</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><em>Codes: U-SR solution request; U-IR information request; U-AC acceptance/agreement; U-PD problem definition/scoping; U-AS assumption statement; U-ID idea proposal; U-CT counterargument/objection; U-PV direction pivot; U-EQ exploratory question; U-MP meta/process instruction.</em></p>
+  <h2 class="full-width">Appendix B. Participant Background Information</h2>
+  <p>Table B1 summarizes anonymized participant background information collected in the pre-survey. Majors were compressed only to the level needed for analysis, and potentially identifying information such as job or status was excluded.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table B1. Participant background information.</div>
+    <table>
+      <thead><tr><th>Participant</th><th>Major</th><th>Ideation/planning experience</th><th>Main ideation method</th><th>AI tool use experience</th><th>Expected AI helpfulness</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>Integrated Design</td><td>Internal project planning experience</td><td>Team brainstorming, digital tools</td><td>Frequent use</td><td>5</td></tr>
+        <tr><td>P2</td><td>Mathematics</td><td>Not frequent</td><td>Thinking alone</td><td>Occasional use</td><td>5</td></tr>
+        <tr><td>P3</td><td>Economics</td><td>Frequent in clubs and coursework</td><td>Thinking alone, team brainstorming</td><td>Frequent use</td><td>5</td></tr>
+        <tr><td>P4</td><td>Business</td><td>Whenever an idea comes up</td><td>Thinking alone, mind maps, Post-its, digital tools</td><td>Frequent use</td><td>4</td></tr>
+        <tr><td>P5</td><td>Undeclared/Open major</td><td>About twice per semester</td><td>Mind maps, digital tools</td><td>Frequent use</td><td>5</td></tr>
+        <tr><td>P6</td><td>Psychology</td><td>Several project-planner experiences</td><td>Team brainstorming</td><td>Occasional use</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><em>Expected AI helpfulness is the response on a five-point scale to "Do you think AI will be helpful for ideation?"</em></p>
+  <h2 class="full-width">Appendix C. Utterance Coding Scheme</h2>
+  <p>Utterance coding was conducted by dividing each dialogue log turn into user utterances and AI utterances. The basic analysis unit was a single <code>primary<em>code</code>; multilabel coding in <code>codes</em>all</code> was allowed only when two or more distinguishable actions appeared equally within one turn.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table C1. User utterance codes.</div>
+    <table>
+      <thead><tr><th>Top-level category</th><th>Code</th><th>Name</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Request/acceptance</td><td>U-SR</td><td>Solution request</td><td>Requests AI to produce a solution, idea, function, or output</td></tr>
+        <tr><td>Request/acceptance</td><td>U-IR</td><td>Information request</td><td>Requests facts, explanations, comparisons, existing cases, etc.</td></tr>
+        <tr><td>Request/acceptance</td><td>U-AC</td><td>Acceptance/agreement</td><td>Simply accepts or agrees with an AI response</td></tr>
+        <tr><td>Generative</td><td>U-PD</td><td>Problem definition/scoping</td><td>Defines what the problem is or sets its scope/focus</td></tr>
+        <tr><td>Generative</td><td>U-AS</td><td>Assumption statement</td><td>Explicitly states a cause, premise, or hypothesis</td></tr>
+        <tr><td>Generative</td><td>U-ID</td><td>Idea proposal</td><td>The user independently generates a concrete solution or direction</td></tr>
+        <tr><td>Critical/reflective</td><td>U-CT</td><td>Counterargument/objection</td><td>Raises disagreement or dissatisfaction with the AI frame, previous flow, or the user's own idea</td></tr>
+        <tr><td>Critical/reflective</td><td>U-PV</td><td>Direction pivot</td><td>The user independently shifts the exploration direction or frame</td></tr>
+        <tr><td>Critical/reflective</td><td>U-EQ</td><td>Exploratory question</td><td>Asks an open question that opens further inquiry rather than requesting a correct answer</td></tr>
+        <tr><td>Critical/reflective</td><td>U-MP</td><td>Meta/process instruction</td><td>Evaluates or directs the ideation method, quality, or direction rather than content</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table C2. AI utterance codes.</div>
+    <table>
+      <thead><tr><th>Top-level category</th><th>Code</th><th>Name</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Directive/answer</td><td>AI-SOL</td><td>Solution proposal</td><td>Directly proposes a solution, feature, or design plan</td></tr>
+        <tr><td>Directive/answer</td><td>AI-ANS</td><td>Answer/explanation</td><td>Explains facts, principles, comparisons, etc. in response to a user question</td></tr>
+        <tr><td>Divergent/challenging</td><td>AI-PRB</td><td>Exploration prompt</td><td>Guides the user's thinking or exploration through questions or options</td></tr>
+        <tr><td>Divergent/challenging</td><td>AI-CHG</td><td>Assumption challenge/reframing</td><td>Questions user assumptions or reframes the problem</td></tr>
+        <tr><td>Organizing/convergent</td><td>AI-NAR</td><td>Organization/summary/convergence</td><td>Organizes, structures, clusters, or summarizes the discussion</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Coding auxiliary attributes.</strong> <code>final<em>move</em>code</code> records the final move that ends an AI turn and was used for sequential analysis with the next user response. <code>is<em>option</em>answer</code> was marked true only when the previous AI explicitly presented options and the user responded by taking up one or more of them. Auto-intervention techniques such as SCAMPER, Blind Spot Check, Challenger, and Clustering were not coded directly as utterance codes but analyzed separately through the event log in <code>auto_actions.csv</code>.</p>
+  <h2 class="full-width">Appendix D. Auto-Intervention and Log Analysis Criteria</h2>
+  <p>The auto-intervention analysis was conducted using <code>auto_actions.csv</code> extracted from the scaffolding-condition session logs. This file records only the moments when auto interventions were actually displayed, and how users interpreted those interventions was judged by reading utterance coding results together with post-study interviews. Therefore, the criteria in Appendix D are not an evaluation framework for independently validating auto-intervention performance; rather, they specify the units and rules used in the log-based supplementary analysis in Section 5.3.</p>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table D1. Auto-intervention event-log fields.</div>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th><th>Use in analysis</th></tr></thead>
+      <tbody>
+        <tr><td><code>participant</code></td><td>Participant identifier</td><td>Compare intervention experience by participant</td></tr>
+        <tr><td><code>condition</code></td><td>Experimental condition</td><td>Use only scaffolding-condition logs for analysis</td></tr>
+        <tr><td><code>turn_index</code></td><td>Dialogue-turn position where the intervention was recorded</td><td>Link to the immediately following user utterance</td></tr>
+        <tr><td><code>auto_function</code></td><td>Auto-intervention type</td><td>Distinguish SCAMPER, Blind Spot Check, Challenger, and Clustering</td></tr>
+        <tr><td><code>elapsed_seconds</code></td><td>Time elapsed since session start</td><td>Check whether the intervention occurred in the early, middle, or late session</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-wrap full-width">
+    <div class="tbl-caption">Table D2. Auto-intervention types and interpretation criteria.</div>
+    <table>
+      <thead><tr><th><code>auto_function</code></th><th>Display name</th><th>Operational meaning</th><th>Use in main analysis</th></tr></thead>
+      <tbody>
+        <tr><td><code>scamper</code></td><td>SCAMPER</td><td>Presents a question or reframing that transforms a recent idea or assumption through a SCAMPER lens</td><td>Interpreting divergence support and possible early convergence</td></tr>
+        <tr><td><code>blind<em>spot</em>check</code></td><td>Blind Spot Check</td><td>Asks about missing perspectives such as stakeholders, constraints, or failure scenarios</td><td>Interpreted as an intervention that opens unexplored space</td></tr>
+        <tr><td><code>challenger</code></td><td>Challenger</td><td>Presents an objection or alternative frame against the user's dominant assumption or direction</td><td>Interpreting acceptability and underexposure of challenging scaffolding</td></tr>
+        <tr><td><code>clustering</code></td><td>Clustering</td><td>Groups canvas nodes and proposes higher-level topics or structure</td><td>Interpreted as a convergence/organization intervention</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Post-intervention response was defined as the first user utterance after each auto intervention. We connected that utterance's <code>primary_code</code> and top-level category to determine whether the user moved toward problem definition, assumption statement, exploratory question, or instead remained in information request or simple acceptance. Cases that occurred immediately before the end of the session and had no subsequent user utterance or no analyzable response were excluded from post-intervention response counts.</p>
+  <p>Auto-intervention appropriateness was reviewed with two auxiliary criteria. <code>Trigger appropriateness</code> examined whether the intervention occurred at a moment where it was needed given the preceding dialogue and canvas state. <code>Response-context appropriateness</code> examined whether the actual output reflected the immediately preceding user utterance and canvas context. This judgment is post hoc labeling used to support the interpretation in Section 5.3. Because the sample is small, the labels were used less for the ratios themselves and more to understand which interventions appeared too early or too rarely.</p>
+</div><!-- end .body-cols -->
+</div><!-- end .page -->
+</body>
+</html>

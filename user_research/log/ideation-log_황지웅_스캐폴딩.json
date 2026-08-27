@@ -1,0 +1,1098 @@
+{
+  "schema_version": "1.0",
+  "session_id": "71f00d12-9005-4c75-9d59-d3992a080868",
+  "participant_id": null,
+  "condition": "experimental",
+  "language": "ko",
+  "started_at": "2026-06-03T07:52:58.688Z",
+  "finished_at": "2026-06-03T08:04:51.833Z",
+  "duration_seconds": 713,
+  "final_mode": "diverge",
+  "summary": {
+    "title": "무임승차를 3축으로 재정의한 기여 설계",
+    "flow": [
+      "처음에는 팀 프로젝트 스트레스의 근본 원인을 넓게 스캔한 뒤, 역할 불균형/무임승차로 초점을 좁혔어요.",
+      "무임승차/역할 불균형의 근본 원인을 가시성(기여 추적)·거버넌스(역할/의사결정 규칙)·인센티브(평가/보상 정렬) 3축으로 묶었어요.",
+      "각 축을 ‘기여가 보이지 않음’, ‘기여를 조정할 규칙이 없음’, ‘기여도와 이득의 상관관계가 없음’이라는 관찰 아이디어로 구체화했어요.",
+      "‘무임승차’가 못함/안함/모름 중 무엇인지 구분해야 한다는 진단 질문이 등장했고, 팀이 이를 실제로 구분해 다루는지로 논점이 이동했어요.",
+      "마지막에는 ‘기여’를 산출이 아닌 리스크/옵션/조율 비용으로 재정의하면 규칙/보상 설계가 어떻게 뒤집히는지, 그리고 기여의 포함/제외 범위를 어디까지 둘지로 재프레이밍하며 마무리됐어요."
+    ],
+    "key_nodes": [
+      "node_1780473459389_ob4",
+      "node_1780473599923_9vf",
+      "node_1780473775183_wst",
+      "node_1780473795732_u4p",
+      "node_1780473471822_txo"
+    ],
+    "open_questions": [
+      "지금 말하는 ‘무임승차’는 못함/안함/모름 중 무엇에 더 가까우며, 팀은 그 차이를 구분해 다루고 있는가?",
+      "기여도를 ‘산출’이 아니라 ‘리스크/옵션/조율 비용’으로 정의하면 무임승차 구분과 규칙/보상 설계는 어떻게 달라지는가?",
+      "‘기여’는 무엇을 포함/제외하는가(산출물 외에 조율·리스크 감소·품질 보증·정서노동까지 포함할지)?"
+    ],
+    "next_steps": [
+      "3축(가시성/거버넌스/인센티브) 각각에 대해 ‘못함/안함/모름’ 유형별로 어떤 개입(기록 방식, 역할 규칙, 보상/평가 연결)이 필요한지 매트릭스로 정리해보세요.",
+      "‘기여’의 포함/제외 항목을 먼저 목록화하고, 최소 합의 정의(예: 산출물의 질 포함 여부 및 범위)를 문장으로 고정해 규칙 설계의 기준으로 삼아보세요.",
+      "‘기여도와 이득의 상관관계가 없음’ 문제를 다루기 위해, 팀 내에서 실제로 연결 가능한 이득(점수, 역할, 발언권, 의사결정권 등)이 무엇인지 정의하고 어떤 연결 규칙이 가능한지 후보를 뽑아보세요.",
+      "‘산출’ 대신 ‘리스크/옵션/조율 비용’ 기준으로도 가시화할 수 있는 흔적(의사결정 로그, 리스크 등록/완화 기록, 조율 이슈 해결 기록 등)이 무엇인지 정리해 가시성 축의 측정 단위를 구체화해보세요."
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "node_1780473459389_ob4",
+        "type": "cluster",
+        "content": "무임승차/역할 불균형의 근본 원인 3축: 가시성(기여 추적), 거버넌스(역할·의사결정 규칙), 인센티브(평가·보상 정렬)",
+        "displayNumber": 7,
+        "position": {
+          "x": 221.91662358169214,
+          "y": -54.853047576080606
+        }
+      },
+      {
+        "id": "node_1780473471822_txo",
+        "type": "question",
+        "content": "지금 말하는 ‘무임승차’는 (못함/안함/모름) 중 무엇에 더 가까운가? 그리고 팀은 그 차이를 구분해 다루고 있는가?",
+        "displayNumber": 8,
+        "position": {
+          "x": 221.00322434430979,
+          "y": 206.2923776152418
+        }
+      },
+      {
+        "id": "node_1780473521873_i5l",
+        "type": "idea",
+        "content": "* 기여가 보이지 않음",
+        "displayNumber": 9,
+        "position": {
+          "x": 643.5876475002037,
+          "y": -144.592698975549
+        }
+      },
+      {
+        "id": "node_1780473582198_0bb",
+        "type": "idea",
+        "content": "* 기여를 조정할 규칙이 없음",
+        "displayNumber": 10,
+        "position": {
+          "x": 645.5876475002037,
+          "y": 16.407301024450987
+        }
+      },
+      {
+        "id": "node_1780473599923_9vf",
+        "type": "idea",
+        "content": "* 기여도와 이득의 상관관계가 없음",
+        "displayNumber": 11,
+        "position": {
+          "x": 642.5876475002037,
+          "y": 189.407301024451
+        }
+      },
+      {
+        "id": "node_1780473775183_wst",
+        "type": "question",
+        "content": "기여도를 ‘산출’이 아니라 ‘리스크/옵션/조율 비용’으로 정의하면, 무임승차(못함·안함·모름) 구분과 규칙/보상 설계가 어떻게 뒤집히는가?",
+        "displayNumber": 13,
+        "position": {
+          "x": 1096.6894700607106,
+          "y": 403.81857683145756
+        }
+      },
+      {
+        "id": "node_1780473795732_u4p",
+        "type": "question",
+        "content": "‘기여’는 무엇을 포함/제외하는가? (산출물 외에 조율·리스크 감소·품질 보증·정서노동까지 포함할지)",
+        "displayNumber": 14,
+        "position": {
+          "x": 1086.5876475002037,
+          "y": 61.40730102445099
+        }
+      },
+      {
+        "id": "node_1780473802025_xku",
+        "type": "idea",
+        "content": "기여 : 산출물의 질",
+        "displayNumber": 15,
+        "position": {
+          "x": 1486.5876475002037,
+          "y": 61.40730102445099
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_node_1780473459389_ob4_node_1780473521873_i5l_1780473638380",
+        "source": "node_1780473459389_ob4",
+        "target": "node_1780473521873_i5l",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780473459389_ob4_node_1780473582198_0bb_1780473641039",
+        "source": "node_1780473459389_ob4",
+        "target": "node_1780473582198_0bb",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780473459389_ob4_node_1780473599923_9vf_1780473644289",
+        "source": "node_1780473459389_ob4",
+        "target": "node_1780473599923_9vf",
+        "relation": "expands"
+      },
+      {
+        "id": "edge_node_1780473471822_txo_node_1780473775183_wst",
+        "source": "node_1780473471822_txo",
+        "target": "node_1780473775183_wst",
+        "relation": "reframes",
+        "label": "기여 단위 전제 뒤집기"
+      },
+      {
+        "id": "edge_node_1780473599923_9vf_node_1780473775183_wst",
+        "source": "node_1780473599923_9vf",
+        "target": "node_1780473775183_wst",
+        "relation": "reframes",
+        "label": "상관관계의 기준 전환"
+      },
+      {
+        "id": "edge_node_1780473582198_0bb_node_1780473795732_u4p",
+        "source": "node_1780473582198_0bb",
+        "target": "node_1780473795732_u4p",
+        "relation": "expands",
+        "label": "규칙 설계의 기준 정의"
+      },
+      {
+        "id": "edge_node_1780473795732_u4p_node_1780473802025_xku",
+        "source": "node_1780473795732_u4p",
+        "target": "node_1780473802025_xku",
+        "relation": "expands"
+      }
+    ]
+  },
+  "chat_history": [
+    {
+      "role": "user",
+      "text": "팀 프로젝트를 진행할 때 사람들이 겪는 스트레스들이 있잖아? 근데 사실 겉으로 보이는 사소한 문제들을 부분적으로 해결하는건 근본적인 원인 해결에는 도움이 되지 않을거니까, 팀 프로젝트에서 발생하는 문제들 전체에 적용되는 근본적인 원인이 뭐라고 생각해? 최대한 많이 적어줘"
+    },
+    {
+      "role": "assistant",
+      "text": "“근본 원인”을 최대한 많이 뽑으려면 먼저 범위를 흔들어보는 게 좋아요. 팀플 스트레스는 보통 (1) 목표/성공기준의 불일치, (2) 역할·책임·권한의 불명확, (3) 정보 비대칭/가시성 부족, (4) 의사결정 규칙 부재, (5) 인센티브·평가 구조의 불일치, (6) 신뢰·심리적 안전 부족, (7) 커뮤니케이션 비용(도구/시간/리듬) 과소평가, (8) 역량 편차와 기대치 불일치, (9) 갈등을 다루는 프로토콜 부재, (10) 외부 제약(시간표·과제 요구·리소스) 같은 ‘구조’에서 자주 생겨요.\n\n여기서 생산적으로 더 발산하려면 한 가지를 정해볼래요?\nA) “팀 내부”만 원인으로 볼지, “과제/평가/환경”까지 포함할지\nB) 스트레스의 주된 증상을 3개만 골라서(예: 무임승차/일정지연/의견충돌) 각각에 공통으로 깔린 원인을 역추적할지\n\n어느 쪽으로 범위를 잡고 싶어요, A 또는 B?"
+    },
+    {
+      "role": "user",
+      "text": "그럼 팀 프로젝트 스트레스의 범위를 최대한 많이 잡아서 뽑아줘"
+    },
+    {
+      "role": "assistant",
+      "text": "좋아요. “범위를 최대한 넓게” 잡는다면, 팀플 스트레스는 팀 내부 문제만이 아니라 ‘과제/평가/환경/개인/관계/도구’까지 포함해요. 아래는 빠짐없이 훑기 위한 범위 지도(체크리스트)예요—여기서 당신이 중요하다고 느끼는 축을 골라 캔버스에 올리면, 그 축에서 스트레스 원인을 더 발산시킬 수 있어요.\n\n1) 과제·목표·성공기준: 요구사항 모호, 목표 불일치, 우선순위 충돌, 범위변경, 품질 기준 불명확\n2) 평가·인센티브 구조: 개인/팀 평가 불일치, 공정성 불신, 기여도 측정 불가, 보상/벌의 왜곡\n3) 역할·책임·권한: R&R 불명확, 의사결정권 공백/독점, 책임전가, 업무 경계 모호\n4) 일정·리소스·현실 제약: 시간표 충돌, 마감 압박, 리소스 부족(툴/예산/데이터), 외부 변수\n5) 커뮤니케이션·정보흐름: 정보 비대칭, 기록 부재, 채널 난립, 응답 지연, 맥락 손실\n6) 의사결정·프로세스: 합의 규칙 부재, 회의 비효율, 피드백 루프 느림, 변경관리 없음\n7) 역량·기대치·작업 품질: 실력 편차, 기준/스타일 충돌, 재작업, 학습곡선, 책임감 편차\n8) 협업 도구·작업 방식: 버전관리 혼란, 파일/권한 문제, 작업 가시성 낮음, 분업/통합 실패\n9) 관계·정서·심리적 안전: 갈등 회피/폭발, 신뢰 부족, 눈치/체면, 소외, 공격적 피드백\n10) 권력·지위·정치: 리더십 부재/과잉, 비공식 권력, 편가르기, 발언권 불균형\n11) 개인 상태·생활 맥락: 건강/번아웃, 다른 과제·알바, 가족/통학, 집중환경 차이\n12) 문화·규범·윤리: 무임승차 용인, 책임 문화 부재, 표절/부정 이슈, 다양성/포용 문제\n13) 이해관계자(교수/클라이언트) 요인: 피드백 모순, 요구 변경, 승인 지연, 기대치 불일치\n14) 불확실성·리스크: 문제 정의 불확실, 기술적 난이도, 실패 비용, 계획의 취약성\n15) 결과물 통합·마무리: 통합 시점 늦음, QA 부재, 발표/문서 부담, 마지막 순간 폭증\n\n다음 단계로: 이 15개 중에서 ‘스트레스가 가장 자주 폭발하는 상위 3개 축’만 골라줄래요? (예: 2/3/9) 그러면 그 축마다 더 세부 하위 원인들을 확장 질문으로 뽑아볼게요."
+    },
+    {
+      "role": "user",
+      "text": "그럼 우선 역할 불균형, 무임승차 문제에 대해 먼저 고민해보자. 근본적인 원인이 뭘까?"
+    },
+    {
+      "role": "assistant",
+      "text": "역할 불균형/무임승차의 ‘근본 원인’을 한 덩어리로 보면 대개 **기여가 보이지 않거나(가시성)**, **기여를 요구·조정할 권한/규칙이 없거나(거버넌스)**, **기여해도 손해/안 해도 이득인 구조(인센티브)** 중 하나로 수렴하는 경우가 많아요.\n\n빠르게 원인을 더 발산하려면 먼저 진단 질문 하나만 잡아볼게요: 지금 당신이 떠올리는 무임승차는 주로 **(A) 능력/시간 부족형(못함)** 인가요, **(B) 동기/책임 회피형(안함)** 인가요, **(C) 역할·기대치 불명확형(뭘 해야 하는지 모름)** 인가요?  \n이 셋은 ‘근본 원인’이 완전히 다른 방향으로 퍼져요.\n\n당신의 사례/관찰에선 A/B/C 중 뭐가 가장 흔해요?"
+    },
+    {
+      "role": "user",
+      "text": "어떤 주제든 상관없이 일반적으로 모든 다양한 주제들에 적용될 수 있는, 기여도를 측정할 척도, 규칙을 어떻게 정립할 수 있을까?"
+    },
+    {
+      "role": "assistant",
+      "text": "“모든 주제에 통하는 기여도 척도/규칙”을 만들려면 먼저 숨은 전제를 흔들어보는 게 좋아요. 보통 보편 척도가 깨지는 지점은 3가지예요: (1) 결과가 측정 가능한가(산출물형 vs 돌봄/조율형), (2) 기여가 분해 가능한가(개인 단위로 귀속 가능/불가), (3) 게임화(측정하면 사람들이 ‘점수 따기’로 움직임) 위험을 감당할 수 있는가.\n\n발산 관점에서 한 번에 하나만 정해볼래요?\nA) ‘기여’의 정의를 먼저 넓게 잡기(산출/품질/속도/리스크 감소/조율/정서노동 등)\nB) ‘측정 가능한 흔적’의 공통분모부터 잡기(시간, 변경 이력, 의사결정 로그, 리뷰/피드백 등)\nC) ‘규칙’의 공통분모부터 잡기(최소 기록 규칙, 분쟁 시 조정 절차, 예외 처리)\n\n지금은 A/B/C 중 어디부터 탐색해보고 싶어요?"
+    },
+    {
+      "role": "assistant",
+      "text": "‘기여도’가 모든 주제에 공통으로 측정 가능하다는 전제를 잠깐 뒤집어보면 어떨까요? 만약 기여를 ‘산출물’이 아니라 ‘리스크를 떠안은 정도(실패 비용/책임/불확실성 흡수)’나 ‘팀의 선택지를 넓힌 정도(옵션 생성/정보 공유/조율)’로만 정의한다면, 지금의 “기여가 보이지 않음/규칙이 없음/상관관계가 없음”은 각각 무엇으로 재해석되나요? 특히 “못함/안함/모름” 중 어느 경우가 ‘리스크 기여’에서는 오히려 높은 점수를 받을 수 있는지 한 번 상상해보세요."
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_mpxrrdbp_1",
+      "event_type": "session_started",
+      "timestamp": "2026-06-03T07:52:58.933Z",
+      "elapsed_seconds": 0,
+      "mode": "diverge",
+      "payload": {
+        "session_id": "71f00d12-9005-4c75-9d59-d3992a080868",
+        "condition": "experimental",
+        "language": "ko"
+      }
+    },
+    {
+      "event_id": "evt_mpxrrsfq_2",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:53:18.518Z",
+      "elapsed_seconds": 19,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473198518_i6f",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrrtbg_3",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:53:19.660Z",
+      "elapsed_seconds": 20,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473198518_i6f",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrrtdr_4",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:53:19.743Z",
+      "elapsed_seconds": 21,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473198518_i6f",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrtfit_5",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-03T07:54:35.093Z",
+      "elapsed_seconds": 96,
+      "mode": "diverge",
+      "payload": {
+        "message": "팀 프로젝트를 진행할 때 사람들이 겪는 스트레스들이 있잖아? 근데 사실 겉으로 보이는 사소한 문제들을 부분적으로 해결하는건 근본적인 원인 해결에는 도움이 되지 않을거니까, 팀 프로젝트에서 발생하는 문제들 전체에 적용되는 근본적인 원인이 뭐라고 생각해? 최대한 많이 적어줘",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpxrtp3y_6",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-03T07:54:47.518Z",
+      "elapsed_seconds": 108,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_47dd45c6870f",
+        "text": "“근본 원인”을 최대한 많이 뽑으려면 먼저 범위를 흔들어보는 게 좋아요. 팀플 스트레스는 보통 (1) 목표/성공기준의 불일치, (2) 역할·책임·권한의 불명확, (3) 정보 비대칭/가시성 부족, (4) 의사결정 규칙 부재, (5) 인센티브·평가 구조의 불일치, (6) 신뢰·심리적 안전 부족, (7) 커뮤니케이션 비용(도구/시간/리듬) 과소평가, (8) 역량 편차와 기대치 불일치, (9) 갈등을 다루는 프로토콜 부재, (10) 외부 제약(시간표·과제 요구·리소스) 같은 ‘구조’에서 자주 생겨요.\n\n여기서 생산적으로 더 발산하려면 한 가지를 정해볼래요?\nA) “팀 내부”만 원인으로 볼지, “과제/평가/환경”까지 포함할지\nB) 스트레스의 주된 증상을 3개만 골라서(예: 무임승차/일정지연/의견충돌) 각각에 공통으로 깔린 원인을 역추적할지\n\n어느 쪽으로 범위를 잡고 싶어요, A 또는 B?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_07328fcfe84b",
+            "type": "question",
+            "content": "‘팀 프로젝트 스트레스’의 범위를 어디까지 포함할까? (팀 내부 요인만 vs 과제/평가/환경 요인까지)",
+            "suggestedRelations": [],
+            "rationale": "근본 원인을 많이 뽑을수록 범위가 흐려지기 쉬워서, 먼저 경계선을 정하면 이후 원인 목록이 더 풍부하고 서로 비교 가능해져요."
+          },
+          {
+            "clientTempId": "cand_327de37c4507",
+            "type": "assumption",
+            "content": "사소한 문제(증상)를 해결해도 근본 원인 해결에는 도움이 되지 않는다.",
+            "suggestedRelations": [],
+            "rationale": "이 가정이 맞는지/언제 예외인지 점검하면 ‘근본 원인’과 ‘레버리지 높은 증상 개입’을 구분해서 더 다양한 방향(구조 개선 vs 운영 개선)을 열 수 있어요."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "judge skipped: fewer than 3 nodes"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpxru8f0_7",
+      "event_type": "node_candidate_dismissed",
+      "timestamp": "2026-06-03T07:55:12.540Z",
+      "elapsed_seconds": 133,
+      "mode": "diverge",
+      "payload": {
+        "clientTempId": "cand_327de37c4507",
+        "content": "사소한 문제(증상)를 해결해도 근본 원인 해결에는 도움이 되지 않는다."
+      }
+    },
+    {
+      "event_id": "evt_mpxrukew_8",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-03T07:55:28.088Z",
+      "elapsed_seconds": 149,
+      "mode": "diverge",
+      "payload": {
+        "message": "그럼 팀 프로젝트 스트레스의 범위를 최대한 많이 잡아서 뽑아줘",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpxruply_9",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-03T07:55:34.822Z",
+      "elapsed_seconds": 156,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473334822_kj3",
+          "type": "question",
+          "content": "‘팀 프로젝트 스트레스’의 범위를 어디까지 포함할까? (팀 내부 요인만 vs 과제/평가/환경 요인까지)"
+        },
+        "clientTempId": "cand_07328fcfe84b"
+      }
+    },
+    {
+      "event_id": "evt_mpxruvap_10",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:55:42.193Z",
+      "elapsed_seconds": 163,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473342193_3ir",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxruwah_11",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:55:43.481Z",
+      "elapsed_seconds": 164,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473342193_3ir",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxruwc2_12",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:55:43.538Z",
+      "elapsed_seconds": 164,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473342193_3ir",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxruyp5_13",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-03T07:55:46.601Z",
+      "elapsed_seconds": 167,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_2508d21b1408",
+        "text": "좋아요. “범위를 최대한 넓게” 잡는다면, 팀플 스트레스는 팀 내부 문제만이 아니라 ‘과제/평가/환경/개인/관계/도구’까지 포함해요. 아래는 빠짐없이 훑기 위한 범위 지도(체크리스트)예요—여기서 당신이 중요하다고 느끼는 축을 골라 캔버스에 올리면, 그 축에서 스트레스 원인을 더 발산시킬 수 있어요.\n\n1) 과제·목표·성공기준: 요구사항 모호, 목표 불일치, 우선순위 충돌, 범위변경, 품질 기준 불명확\n2) 평가·인센티브 구조: 개인/팀 평가 불일치, 공정성 불신, 기여도 측정 불가, 보상/벌의 왜곡\n3) 역할·책임·권한: R&R 불명확, 의사결정권 공백/독점, 책임전가, 업무 경계 모호\n4) 일정·리소스·현실 제약: 시간표 충돌, 마감 압박, 리소스 부족(툴/예산/데이터), 외부 변수\n5) 커뮤니케이션·정보흐름: 정보 비대칭, 기록 부재, 채널 난립, 응답 지연, 맥락 손실\n6) 의사결정·프로세스: 합의 규칙 부재, 회의 비효율, 피드백 루프 느림, 변경관리 없음\n7) 역량·기대치·작업 품질: 실력 편차, 기준/스타일 충돌, 재작업, 학습곡선, 책임감 편차\n8) 협업 도구·작업 방식: 버전관리 혼란, 파일/권한 문제, 작업 가시성 낮음, 분업/통합 실패\n9) 관계·정서·심리적 안전: 갈등 회피/폭발, 신뢰 부족, 눈치/체면, 소외, 공격적 피드백\n10) 권력·지위·정치: 리더십 부재/과잉, 비공식 권력, 편가르기, 발언권 불균형\n11) 개인 상태·생활 맥락: 건강/번아웃, 다른 과제·알바, 가족/통학, 집중환경 차이\n12) 문화·규범·윤리: 무임승차 용인, 책임 문화 부재, 표절/부정 이슈, 다양성/포용 문제\n13) 이해관계자(교수/클라이언트) 요인: 피드백 모순, 요구 변경, 승인 지연, 기대치 불일치\n14) 불확실성·리스크: 문제 정의 불확실, 기술적 난이도, 실패 비용, 계획의 취약성\n15) 결과물 통합·마무리: 통합 시점 늦음, QA 부재, 발표/문서 부담, 마지막 순간 폭증\n\n다음 단계로: 이 15개 중에서 ‘스트레스가 가장 자주 폭발하는 상위 3개 축’만 골라줄래요? (예: 2/3/9) 그러면 그 축마다 더 세부 하위 원인들을 확장 질문으로 뽑아볼게요.",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_47acf3dc1a6f",
+            "type": "cluster",
+            "content": "팀플 스트레스 범위 지도(15개 축): 과제/평가/역할/일정/커뮤니케이션/프로세스/역량/도구/관계/권력/개인/문화/이해관계자/리스크/통합",
+            "suggestedRelations": [],
+            "rationale": "캔버스가 비어 있을 때 ‘범위’를 먼저 클러스터로 잡아두면, 이후에 각 축 아래로 원인·사례·질문을 체계적으로 발산시키기 쉽습니다."
+          },
+          {
+            "clientTempId": "cand_f06811489b76",
+            "type": "question",
+            "content": "이 범위 중 ‘가장 자주’ vs ‘가장 치명적’ 스트레스 축은 각각 무엇인가?",
+            "suggestedRelations": [],
+            "rationale": "빈도와 영향도를 분리하면, 같은 스트레스라도 다른 우선순위/해결 접근이 필요하다는 점이 드러나 아이디어 공간이 넓어집니다."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "judge skipped: fewer than 3 nodes"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpxrw72x_14",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-03T07:56:44.121Z",
+      "elapsed_seconds": 225,
+      "mode": "diverge",
+      "payload": {
+        "message": "그럼 우선 역할 불균형, 무임승차 문제에 대해 먼저 고민해보자. 근본적인 원인이 뭘까?",
+        "attached_nodes": []
+      }
+    },
+    {
+      "event_id": "evt_mpxrw8ic_15",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:56:45.972Z",
+      "elapsed_seconds": 227,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473334822_kj3",
+          "type": "question",
+          "content": "‘팀 프로젝트 스트레스’의 범위를 어디까지 포함할까? (팀 내부 요인만 vs 과제/평가/환경 요인까지)"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrw9xq_16",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:56:47.822Z",
+      "elapsed_seconds": 229,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473407822_hhc",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwb73_17",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:56:49.455Z",
+      "elapsed_seconds": 230,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473407822_hhc",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwb97_18",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:56:49.531Z",
+      "elapsed_seconds": 230,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473407822_hhc",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwdk1_19",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:56:52.513Z",
+      "elapsed_seconds": 233,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473412513_c3f",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwe8d_20",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:56:53.389Z",
+      "elapsed_seconds": 234,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473412513_c3f",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwife_21",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-03T07:56:58.826Z",
+      "elapsed_seconds": 240,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_4654f01c243f",
+        "text": "역할 불균형/무임승차의 ‘근본 원인’을 한 덩어리로 보면 대개 **기여가 보이지 않거나(가시성)**, **기여를 요구·조정할 권한/규칙이 없거나(거버넌스)**, **기여해도 손해/안 해도 이득인 구조(인센티브)** 중 하나로 수렴하는 경우가 많아요.\n\n빠르게 원인을 더 발산하려면 먼저 진단 질문 하나만 잡아볼게요: 지금 당신이 떠올리는 무임승차는 주로 **(A) 능력/시간 부족형(못함)** 인가요, **(B) 동기/책임 회피형(안함)** 인가요, **(C) 역할·기대치 불명확형(뭘 해야 하는지 모름)** 인가요?  \n이 셋은 ‘근본 원인’이 완전히 다른 방향으로 퍼져요.\n\n당신의 사례/관찰에선 A/B/C 중 뭐가 가장 흔해요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_6a2adf6d49ec",
+            "type": "cluster",
+            "content": "무임승차/역할 불균형의 근본 원인 3축: 가시성(기여 추적), 거버넌스(역할·의사결정 규칙), 인센티브(평가·보상 정렬)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780473334822_kj3",
+                "relation": "expands",
+                "label": "하위 원인 분해 축"
+              }
+            ],
+            "rationale": "원인을 ‘사람 탓’으로 단순화하지 않고 구조적 축으로 넓게 분해해, 이후에 다양한 원인 후보를 체계적으로 발산시키기 좋습니다."
+          },
+          {
+            "clientTempId": "cand_85521ceaeeff",
+            "type": "question",
+            "content": "지금 말하는 ‘무임승차’는 (못함/안함/모름) 중 무엇에 더 가까운가? 그리고 팀은 그 차이를 구분해 다루고 있는가?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780473334822_kj3",
+                "relation": "answers",
+                "label": "범위 내 핵심 증상 구체화"
+              }
+            ],
+            "rationale": "같은 ‘무임승차’라도 원인 지도가 갈라지는 분기점이라, 근본 원인 탐색을 더 넓고 정확하게 시작하게 해줍니다."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": null,
+          "suggested_mode": null,
+          "reason": "judge skipped: fewer than 3 nodes"
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpxrwkm8_22",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:57:01.664Z",
+      "elapsed_seconds": 242,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473412513_c3f",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwkor_23",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:57:01.755Z",
+      "elapsed_seconds": 243,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473412513_c3f",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwn7j_24",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:57:05.023Z",
+      "elapsed_seconds": 246,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473425022_7zp",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwoc9_25",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:57:06.489Z",
+      "elapsed_seconds": 247,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473425022_7zp",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrwoek_26",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T07:57:06.572Z",
+      "elapsed_seconds": 247,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473425022_7zp",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrxdq6_27",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-03T07:57:39.390Z",
+      "elapsed_seconds": 280,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473459389_ob4",
+          "type": "cluster",
+          "content": "무임승차/역할 불균형의 근본 원인 3축: 가시성(기여 추적), 거버넌스(역할·의사결정 규칙), 인센티브(평가·보상 정렬)"
+        },
+        "clientTempId": "cand_6a2adf6d49ec"
+      }
+    },
+    {
+      "event_id": "evt_mpxrxnbi_28",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-03T07:57:51.822Z",
+      "elapsed_seconds": 293,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473471822_txo",
+          "type": "question",
+          "content": "지금 말하는 ‘무임승차’는 (못함/안함/모름) 중 무엇에 더 가까운가? 그리고 팀은 그 차이를 구분해 다루고 있는가?"
+        },
+        "clientTempId": "cand_85521ceaeeff"
+      }
+    },
+    {
+      "event_id": "evt_mpxrypxt_29",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:58:41.873Z",
+      "elapsed_seconds": 343,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473521873_i5l",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxryqxg_30",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:58:43.156Z",
+      "elapsed_seconds": 344,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473521873_i5l",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxrzzf7_31",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:59:40.819Z",
+      "elapsed_seconds": 402,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473521873_i5l",
+          "content": "* 기여가 보이지 않음",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs00hi_32",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:59:42.198Z",
+      "elapsed_seconds": 403,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473582198_0bb",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs014n_33",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:59:43.031Z",
+      "elapsed_seconds": 404,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473582198_0bb",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs0e2l_34",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T07:59:59.805Z",
+      "elapsed_seconds": 421,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473582198_0bb",
+          "content": "* 기여를 조정할 규칙이 없음",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs0e5v_35",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T07:59:59.923Z",
+      "elapsed_seconds": 421,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473599923_9vf",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs10ot_36",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T08:00:29.117Z",
+      "elapsed_seconds": 450,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473599923_9vf",
+          "content": "* 기여도와 이득의 상관관계가 없음",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs17u4_37",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-03T08:00:38.380Z",
+      "elapsed_seconds": 459,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780473459389_ob4_node_1780473521873_i5l_1780473638380",
+          "source": "node_1780473459389_ob4",
+          "target": "node_1780473521873_i5l",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs19w0_38",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-03T08:00:41.040Z",
+      "elapsed_seconds": 462,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780473459389_ob4_node_1780473582198_0bb_1780473641039",
+          "source": "node_1780473459389_ob4",
+          "target": "node_1780473582198_0bb",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs1ce9_39",
+      "event_type": "edge_created",
+      "timestamp": "2026-06-03T08:00:44.289Z",
+      "elapsed_seconds": 465,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780473459389_ob4_node_1780473599923_9vf_1780473644289",
+          "source": "node_1780473459389_ob4",
+          "target": "node_1780473599923_9vf",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs1e3m_40",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T08:00:46.498Z",
+      "elapsed_seconds": 467,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473646498_9o8",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas_child",
+        "parent_id": "node_1780473521873_i5l"
+      }
+    },
+    {
+      "event_id": "evt_mpxs1fxm_41",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T08:00:48.874Z",
+      "elapsed_seconds": 470,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473646498_9o8",
+          "content": "새 아이디어",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs1pgx_42",
+      "event_type": "edge_deleted",
+      "timestamp": "2026-06-03T08:01:01.233Z",
+      "elapsed_seconds": 482,
+      "mode": "diverge",
+      "payload": {
+        "edge": {
+          "id": "edge_node_1780473521873_i5l_node_1780473646498_9o8",
+          "source": "node_1780473521873_i5l",
+          "target": "node_1780473646498_9o8",
+          "relation": "expands"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs1pgz_43",
+      "event_type": "node_deleted",
+      "timestamp": "2026-06-03T08:01:01.235Z",
+      "elapsed_seconds": 482,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473646498_9o8",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs2q7x_44",
+      "event_type": "user_message_sent",
+      "timestamp": "2026-06-03T08:01:48.861Z",
+      "elapsed_seconds": 530,
+      "mode": "diverge",
+      "payload": {
+        "message": "어떤 주제든 상관없이 일반적으로 모든 다양한 주제들에 적용될 수 있는, 기여도를 측정할 척도, 규칙을 어떻게 정립할 수 있을까?",
+        "attached_nodes": [
+          {
+            "id": "node_1780473582198_0bb",
+            "label": "IDEA 10",
+            "content": "* 기여를 조정할 규칙이 없음",
+            "type": "idea"
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpxs31g9_45",
+      "event_type": "assistant_response_received",
+      "timestamp": "2026-06-03T08:02:03.417Z",
+      "elapsed_seconds": 544,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_b45e8774bad9",
+        "text": "“모든 주제에 통하는 기여도 척도/규칙”을 만들려면 먼저 숨은 전제를 흔들어보는 게 좋아요. 보통 보편 척도가 깨지는 지점은 3가지예요: (1) 결과가 측정 가능한가(산출물형 vs 돌봄/조율형), (2) 기여가 분해 가능한가(개인 단위로 귀속 가능/불가), (3) 게임화(측정하면 사람들이 ‘점수 따기’로 움직임) 위험을 감당할 수 있는가.\n\n발산 관점에서 한 번에 하나만 정해볼래요?\nA) ‘기여’의 정의를 먼저 넓게 잡기(산출/품질/속도/리스크 감소/조율/정서노동 등)\nB) ‘측정 가능한 흔적’의 공통분모부터 잡기(시간, 변경 이력, 의사결정 로그, 리뷰/피드백 등)\nC) ‘규칙’의 공통분모부터 잡기(최소 기록 규칙, 분쟁 시 조정 절차, 예외 처리)\n\n지금은 A/B/C 중 어디부터 탐색해보고 싶어요?",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_7c794f729b44",
+            "type": "question",
+            "content": "‘기여’는 무엇을 포함/제외하는가? (산출물 외에 조율·리스크 감소·품질 보증·정서노동까지 포함할지)",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780473582198_0bb",
+                "relation": "expands",
+                "label": "규칙 설계의 기준 정의"
+              }
+            ],
+            "rationale": "보편 척도는 먼저 ‘무엇을 기여로 인정할지’에서 흔들립니다. 포함 범위를 명시하면 이후 측정/규칙이 덜 임의적이 됩니다."
+          },
+          {
+            "clientTempId": "cand_4b4b01983ec4",
+            "type": "assumption",
+            "content": "기여는 개인 단위로 ‘귀속’ 가능하며, 기록(로그/증거)을 남길 수 있다.",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780473521873_i5l",
+                "relation": "supports",
+                "label": "가시성 전제"
+              }
+            ],
+            "rationale": "‘모든 주제에 적용’하려면 귀속/기록 가능성이라는 강한 전제가 필요합니다. 이 전제가 깨지는 상황(창의/토론/돌봄 기여)도 함께 다루게 해줍니다."
+          }
+        ],
+        "auto_action_suggestion": {
+          "action": "scamper",
+          "suggested_mode": null,
+          "reason": "캔버스가 ‘가시성/거버넌스/인센티브’ 3축으로 잘 정리됐지만 아이디어가 아직 각 축의 한 문장 수준이라 다양성이 얕고, 사용자는 ‘모든 주제에 적용 가능한 기여도 척도/규칙’처럼 추상적 해법으로 수렴하려는 경향이 보여 고착 위험이 있습니다. SCAMPER로 기존 3개 아이디어를 대체/결합/역전해 다른 측정 단위(산출물·과정·영향·리스크)와 규칙 형태(사전계약·동적조정·피어리뷰 등)로 발산시키는 게 다음 한 걸음에 가장 도움 됩니다."
+        }
+      }
+    },
+    {
+      "event_id": "evt_mpxs39jm_46",
+      "event_type": "auto_action_triggered",
+      "timestamp": "2026-06-03T08:02:13.906Z",
+      "elapsed_seconds": 555,
+      "mode": "diverge",
+      "payload": {
+        "message_id": "msg_ec7a4b323266",
+        "function": "scamper",
+        "reason": "캔버스가 ‘가시성/거버넌스/인센티브’ 3축으로 잘 정리됐지만 아이디어가 아직 각 축의 한 문장 수준이라 다양성이 얕고, 사용자는 ‘모든 주제에 적용 가능한 기여도 척도/규칙’처럼 추상적 해법으로 수렴하려는 경향이 보여 고착 위험이 있습니다. SCAMPER로 기존 3개 아이디어를 대체/결합/역전해 다른 측정 단위(산출물·과정·영향·리스크)와 규칙 형태(사전계약·동적조정·피어리뷰 등)로 발산시키는 게 다음 한 걸음에 가장 도움 됩니다.",
+        "text": "‘기여도’가 모든 주제에 공통으로 측정 가능하다는 전제를 잠깐 뒤집어보면 어떨까요? 만약 기여를 ‘산출물’이 아니라 ‘리스크를 떠안은 정도(실패 비용/책임/불확실성 흡수)’나 ‘팀의 선택지를 넓힌 정도(옵션 생성/정보 공유/조율)’로만 정의한다면, 지금의 “기여가 보이지 않음/규칙이 없음/상관관계가 없음”은 각각 무엇으로 재해석되나요? 특히 “못함/안함/모름” 중 어느 경우가 ‘리스크 기여’에서는 오히려 높은 점수를 받을 수 있는지 한 번 상상해보세요.",
+        "node_candidates": [
+          {
+            "clientTempId": "cand_0e3c50a44afc",
+            "type": "question",
+            "content": "기여도를 ‘산출’이 아니라 ‘리스크/옵션/조율 비용’으로 정의하면, 무임승차(못함·안함·모름) 구분과 규칙/보상 설계가 어떻게 뒤집히는가?",
+            "suggestedRelations": [
+              {
+                "targetNodeId": "node_1780473471822_txo",
+                "relation": "reframes",
+                "label": "기여 단위 전제 뒤집기"
+              },
+              {
+                "targetNodeId": "node_1780473599923_9vf",
+                "relation": "reframes",
+                "label": "상관관계의 기준 전환"
+              }
+            ],
+            "rationale": "‘모든 주제에 적용 가능한 기여도 척도’라는 추상적 수렴을 깨기 위해, 기여의 측정 단위를 산출물 중심에서 리스크·옵션·조율 같은 과정/영향 단위로 뒤집어 재정의하게 만든다. 그러면 ‘보이지 않음/규칙 없음/상관관계 없음’이 각각 다른 형태의 가시성·거버넌스·인센티브 문제로 재구성되어 새로운 방향으로 발산된다."
+          }
+        ]
+      }
+    },
+    {
+      "event_id": "evt_mpxs45e7_47",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-03T08:02:55.183Z",
+      "elapsed_seconds": 596,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473775183_wst",
+          "type": "question",
+          "content": "기여도를 ‘산출’이 아니라 ‘리스크/옵션/조율 비용’으로 정의하면, 무임승차(못함·안함·모름) 구분과 규칙/보상 설계가 어떻게 뒤집히는가?"
+        },
+        "clientTempId": "cand_0e3c50a44afc"
+      }
+    },
+    {
+      "event_id": "evt_mpxs4l90_48",
+      "event_type": "node_candidate_accepted",
+      "timestamp": "2026-06-03T08:03:15.732Z",
+      "elapsed_seconds": 617,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473795732_u4p",
+          "type": "question",
+          "content": "‘기여’는 무엇을 포함/제외하는가? (산출물 외에 조율·리스크 감소·품질 보증·정서노동까지 포함할지)"
+        },
+        "clientTempId": "cand_7c794f729b44"
+      }
+    },
+    {
+      "event_id": "evt_mpxs4q3t_49",
+      "event_type": "node_created",
+      "timestamp": "2026-06-03T08:03:22.025Z",
+      "elapsed_seconds": 623,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473802025_xku",
+          "type": "idea",
+          "content": "새 아이디어"
+        },
+        "source": "user_canvas_child",
+        "parent_id": "node_1780473795732_u4p"
+      }
+    },
+    {
+      "event_id": "evt_mpxs5ivn_50",
+      "event_type": "node_updated",
+      "timestamp": "2026-06-03T08:03:59.315Z",
+      "elapsed_seconds": 660,
+      "mode": "diverge",
+      "payload": {
+        "node": {
+          "id": "node_1780473802025_xku",
+          "content": "기여 : 산출물의 질",
+          "type": "idea"
+        },
+        "source": "user_canvas"
+      }
+    },
+    {
+      "event_id": "evt_mpxs63bh_51",
+      "event_type": "session_finished",
+      "timestamp": "2026-06-03T08:04:25.805Z",
+      "elapsed_seconds": 687,
+      "mode": "diverge",
+      "payload": {
+        "duration_seconds": 673,
+        "summary": {
+          "title": "무임승차를 3축으로 재정의한 기여 설계",
+          "flow": [
+            "처음에는 팀 프로젝트 스트레스의 근본 원인을 넓게 스캔한 뒤, 역할 불균형/무임승차로 초점을 좁혔어요.",
+            "무임승차/역할 불균형의 근본 원인을 가시성(기여 추적)·거버넌스(역할/의사결정 규칙)·인센티브(평가/보상 정렬) 3축으로 묶었어요.",
+            "각 축을 ‘기여가 보이지 않음’, ‘기여를 조정할 규칙이 없음’, ‘기여도와 이득의 상관관계가 없음’이라는 관찰 아이디어로 구체화했어요.",
+            "‘무임승차’가 못함/안함/모름 중 무엇인지 구분해야 한다는 진단 질문이 등장했고, 팀이 이를 실제로 구분해 다루는지로 논점이 이동했어요.",
+            "마지막에는 ‘기여’를 산출이 아닌 리스크/옵션/조율 비용으로 재정의하면 규칙/보상 설계가 어떻게 뒤집히는지, 그리고 기여의 포함/제외 범위를 어디까지 둘지로 재프레이밍하며 마무리됐어요."
+          ],
+          "key_nodes": [
+            "node_1780473459389_ob4",
+            "node_1780473599923_9vf",
+            "node_1780473775183_wst",
+            "node_1780473795732_u4p",
+            "node_1780473471822_txo"
+          ],
+          "open_questions": [
+            "지금 말하는 ‘무임승차’는 못함/안함/모름 중 무엇에 더 가까우며, 팀은 그 차이를 구분해 다루고 있는가?",
+            "기여도를 ‘산출’이 아니라 ‘리스크/옵션/조율 비용’으로 정의하면 무임승차 구분과 규칙/보상 설계는 어떻게 달라지는가?",
+            "‘기여’는 무엇을 포함/제외하는가(산출물 외에 조율·리스크 감소·품질 보증·정서노동까지 포함할지)?"
+          ],
+          "next_steps": [
+            "3축(가시성/거버넌스/인센티브) 각각에 대해 ‘못함/안함/모름’ 유형별로 어떤 개입(기록 방식, 역할 규칙, 보상/평가 연결)이 필요한지 매트릭스로 정리해보세요.",
+            "‘기여’의 포함/제외 항목을 먼저 목록화하고, 최소 합의 정의(예: 산출물의 질 포함 여부 및 범위)를 문장으로 고정해 규칙 설계의 기준으로 삼아보세요.",
+            "‘기여도와 이득의 상관관계가 없음’ 문제를 다루기 위해, 팀 내에서 실제로 연결 가능한 이득(점수, 역할, 발언권, 의사결정권 등)이 무엇인지 정의하고 어떤 연결 규칙이 가능한지 후보를 뽑아보세요.",
+            "‘산출’ 대신 ‘리스크/옵션/조율 비용’ 기준으로도 가시화할 수 있는 흔적(의사결정 로그, 리스크 등록/완화 기록, 조율 이슈 해결 기록 등)이 무엇인지 정리해 가시성 축의 측정 단위를 구체화해보세요."
+          ]
+        }
+      }
+    }
+  ]
+}

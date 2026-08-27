@@ -1,0 +1,16 @@
+﻿role,code,label,category,baseline_count,baseline_pct,scaffolding_count,scaffolding_pct,delta_scaffolding_minus_baseline_pp
+user,U-SR,해결책 요청,요청·수용형,13,25.0,16,30.8,5.8
+user,U-IR,정보 요청,요청·수용형,9,17.3,6,11.5,-5.8
+user,U-AC,수용·동의,요청·수용형,1,1.9,1,1.9,0.0
+user,U-PD,문제 정의·범위화,생성형,8,15.4,7,13.5,-1.9
+user,U-AS,가정 제시,생성형,1,1.9,7,13.5,11.6
+user,U-ID,아이디어 제안,생성형,7,13.5,1,1.9,-11.6
+user,U-CT,반론·이의,비판·성찰형,6,11.5,6,11.5,0.0
+user,U-PV,방향 전환,비판·성찰형,4,7.7,2,3.8,-3.9
+user,U-EQ,탐색적 질문,비판·성찰형,0,0.0,6,11.5,11.5
+user,U-MP,메타·과정 지시,비판·성찰형,3,5.8,0,0.0,-5.8
+assistant,AI-SOL,해결책 제안,지시·답변형,30,57.7,8,12.7,-45.0
+assistant,AI-ANS,답변·설명,지시·답변형,15,28.8,7,11.1,-17.7
+assistant,AI-PRB,탐색 유도,발산·도전형,0,0.0,12,19.0,19.0
+assistant,AI-CHG,가정 흔들기·재구성,발산·도전형,5,9.6,33,52.4,42.8
+assistant,AI-NAR,정리·요약·수렴,정리·수렴형,2,3.8,3,4.8,1.0
